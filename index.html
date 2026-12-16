@@ -201,6 +201,16 @@ html,body{margin:0;height:100%;background:#EEEDE9;overflow:hidden;-webkit-tap-hi
 .w-foil .house .body,.w-foil .house .roof{background:linear-gradient(115deg,#d9dde4 0%,#fff 22%,#b9c0cb 45%,#f4f6f9 62%,#aeb5c1 100%)}
 .w-kraft .house .body,.w-kraft .house .roof{background:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 2px,transparent 2px 6px),linear-gradient(170deg,#D7B48E,#BF9B73)}
 
+
+/* ===== tablet landscape / desktop: two columns ===== */
+.wide .screen .ph{width:780px;height:560px}
+.wide .ph:before{display:none}
+.wide .ls .scene{right:auto;width:380px;height:390px}
+.wide .ls .sbody{left:432px;top:114px;bottom:84px}
+.wide .ls .scene .model{transform:scale(1.32);transform-origin:50% 92%}
+.wide .ls .scene .art{width:120px;height:120px}.wide .ls .scene .art svg{width:120px;height:120px}
+.wide .ls .scene .task{font-size:12px;bottom:16px}
+.wide .ls .yuo{font-size:12.5px}
 /* window opened */
 #sheet{position:fixed;left:50%;bottom:0;width:min(560px,100%);transform:translate(-50%,105%);
  transition:transform .55s cubic-bezier(.2,1.25,.4,1);background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(246,247,250,.86));
@@ -375,8 +385,8 @@ try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){/* storage full: drop oldest photos */
   const ks=Object.keys(S.shots);if(ks.length){S.shots[ks[0]].shift();if(!S.shots[ks[0]].length)delete S.shots[ks[0]];save()}}};
 const size=()=>{const nw=innerWidth<700,s=nw?Math.min(innerWidth/740,innerHeight/1300):Math.min(innerWidth/1080,innerHeight/1440);fit.style.transform='scale('+s+')';
- const narrow=innerWidth<520;document.body.classList.toggle('narrow',narrow);
- const p=Math.min(innerWidth/(narrow?320:360),innerHeight/(narrow?640:690));
+ const narrow=innerWidth<520,wide=innerWidth>=900&&innerWidth>innerHeight*1.15;document.body.classList.toggle('narrow',narrow);document.body.classList.toggle('wide',wide);
+ const p=wide?Math.min(innerWidth/840,innerHeight/620):Math.min(innerWidth/(narrow?320:360),innerHeight/(narrow?640:690));
  document.querySelectorAll('.screen .ph').forEach(e=>e.style.transform='scale('+p+')')};
 addEventListener('resize',size);size();
 const pad=n=>String(n).padStart(2,'0');

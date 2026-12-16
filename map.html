@@ -19,7 +19,8 @@ header h1{margin:0;font-weight:400;font-size:17px;letter-spacing:.08em;flex:1;mi
 .btn.red{background:var(--red);color:#fff;border-color:var(--ink)}
 .saved{font-size:9px;letter-spacing:.18em;color:#23935A;opacity:0;transition:.3s}.saved.on{opacity:1}
 main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:22px;padding:22px}
-@media (max-width:900px){main{grid-template-columns:1fr}#ed{position:static!important;max-height:none!important}}
+@media (max-width:900px){main{grid-template-columns:1fr}#ed{background:#F6F5F1!important;box-shadow:0 -10px 40px -10px rgba(40,44,60,.35)!important;position:fixed!important;left:10px;right:10px;bottom:10px;top:auto!important;max-height:64vh!important;z-index:8;transform:translateY(110%);transition:transform .35s cubic-bezier(.2,1.1,.4,1)}#ed.open{transform:none}#ed .x{display:inline-flex!important}}
+#ed .x{display:none}
 .hint{font:400 12px/1.5 'IBM Plex Sans',sans-serif;color:var(--mute);margin:0 0 16px}
 /* timeline */
 .row{margin-bottom:18px}
@@ -127,8 +128,8 @@ $('ed').addEventListener('input',e=>{const f=e.target.dataset.f;if(!f)return;con
 const swap=(a,b)=>{if(a===b||b<1||b>31)return;[E.days[a],E.days[b]]=[E.days[b],E.days[a]];[E.thread[a],E.thread[b]]=[E.thread[b],E.thread[a]];
  const na=E.notes[a],nb=E.notes[b];if(nb)E.notes[a]=nb;else delete E.notes[a];if(na)E.notes[b]=na;else delete E.notes[b];
  [E.dayCh[a],E.dayCh[b]]=[E.dayCh[b],E.dayCh[a]];touch();sel=b;draw()};
-$('ed').addEventListener('click',e=>{const m=e.target.closest('[data-mv]');if(m)swap(sel,sel+ +m.dataset.mv)});
-$('rows').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t){sel=+t.dataset.n;draw()}});
+$('ed').addEventListener('click',e=>{if(e.target.closest('[data-x]')){$('ed').classList.remove('open');return}const m=e.target.closest('[data-mv]');if(m)swap(sel,sel+ +m.dataset.mv)});
+$('rows').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t){sel=+t.dataset.n;draw();$('ed').classList.add('open')}});
 $('rows').addEventListener('input',e=>{const id=e.target.dataset.ch;if(!id)return;E.challenges[chIdx(id)].name=e.target.value;touch();drawEd()});
 // drag & drop: on a tile → swap; on an empty spot of a lane → move to that challenge
 let dn=0;
