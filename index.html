@@ -207,7 +207,7 @@ html,body{margin:0;height:100%;background:#EEEDE9;overflow:hidden;-webkit-tap-hi
 .tall .screen .ph{width:620px;height:900px}
 .tall .ls .scene{height:350px}
 .tall .ls .sbody{top:486px}
-.tall .ls .scene .model{transform:scale(1.3);transform-origin:50% 92%}
+.tall .model .house,.wide .model .house{transform:scale(1.08)}.tall .model .plate,.wide .model .plate{width:240px;margin-left:-120px}
 .tall .ls .scene .art{width:130px;height:130px}.tall .ls .scene .art svg{width:130px;height:130px}
 .tall .ls .scene .task{font-size:13px;bottom:18px}
 .tall .ls .yuo,.tall .ls .sbody .steps li span{font-size:13px}
@@ -220,7 +220,7 @@ html,body{margin:0;height:100%;background:#EEEDE9;overflow:hidden;-webkit-tap-hi
 .wide .ph:before{display:none}
 .wide .ls .scene{right:auto;width:380px;height:390px}
 .wide .ls .sbody{left:432px;top:114px;bottom:84px}
-.wide .ls .scene .model{transform:scale(1.32);transform-origin:50% 92%}
+
 .wide .ls .scene .art{width:120px;height:120px}.wide .ls .scene .art svg{width:120px;height:120px}
 .wide .ls .scene .task{font-size:12px;bottom:16px}
 .wide .ls .yuo{font-size:12.5px}
@@ -391,8 +391,8 @@ html,body{margin:0;height:100%;background:#EEEDE9;overflow:hidden;-webkit-tap-hi
   <button class="add" id="sadd" type="button">+ BOX</button><span class="mail" id="smail" hidden>✉ YUO</span>
   <span class="task" id="stask"></span>
  </div>
- <div class="sbody"><button class="env" id="senv" type="button" hidden><i></i><span>ПИСЬМО ОТ YUO</span><b>ОТКРЫТЬ</b></button><div class="yuo" id="syuo"><b>ОТ YUO</b><span></span></div><div class="ask" id="sask"></div><ul class="steps" id="ssteps"></ul><div class="tip"><b>TIP</b><span id="stip"></span></div></div>
- <div class="letter" id="slet" role="dialog" aria-modal="true"><div class="lc"><div class="lk" id="slk"></div><h4 id="slh"></h4><div id="slb"></div><button class="lx" id="slx" type="button">ПРОЧИТАНО</button></div></div>
+ <div class="sbody"><button class="env" id="senv" type="button" hidden><i></i><span data-i="env">ПИСЬМО ОТ YUO</span><b>ОТКРЫТЬ</b></button><div class="yuo" id="syuo"><b data-i="from">ОТ YUO</b><span></span></div><div class="ask" id="sask"></div><ul class="steps" id="ssteps"></ul><div class="tip"><b>TIP</b><span id="stip"></span></div></div>
+ <div class="letter" id="slet" role="dialog" aria-modal="true"><div class="lc"><div class="lk" id="slk"></div><h4 id="slh"></h4><div id="slb"></div><button class="lx" id="slx" type="button"><span data-i="read">ПРОЧИТАНО</span></button></div></div>
  <span class="msg">READY · INTO THE BOX</span><span class="hint">DONE → BOX</span>
  <button class="bx sm" id="sbox" type="button" aria-label="Done — into the box"><span class="in">box</span><span class="y">YUO</span><i class="dot red"></i></button>
  <input type="file" id="sfile" accept="image/*" hidden>
@@ -405,14 +405,18 @@ html,body{margin:0;height:100%;background:#EEEDE9;overflow:hidden;-webkit-tap-hi
  <button class="bx sm" type="button" aria-label="YUO box"><span class="in">box</span><span class="y">YUO</span><i class="dot green" id="bdot"></i></button>
 </div></div>
 <div id="toast"></div>
-<a id="tomap" href="map.html" hidden style="position:fixed;left:18px;bottom:22px;z-index:3;font:400 9px 'JetBrains Mono',monospace;letter-spacing:.2em;color:#1d1d1f;text-decoration:none;padding:9px 12px;border-radius:11px;background:var(--gls);border:1px solid #fff;box-shadow:var(--sh)">КАРТА ОКОН</a>
-<div id="hello" class="off"><div class="card"><div class="k">YUO.CREATORBOX · 31</div><h2>Твоя студия</h2><p>31 окно — 31 день. Каждое окно открывает задание в твоей студии. Войди, чтобы твой путь сохранялся на любом устройстве.</p>
+<a id="tomap" href="map.html" hidden style="position:fixed;left:18px;bottom:22px;z-index:3;font:400 9px 'JetBrains Mono',monospace;letter-spacing:.2em;color:#1d1d1f;text-decoration:none;padding:9px 12px;border-radius:11px;background:var(--gls);border:1px solid #fff;box-shadow:var(--sh)"><span data-i="map">КАРТА ОКОН</span></a>
+<div id="hello" class="off"><div class="card"><div class="k">YUO.CREATORBOX · 31</div><h2 data-i="h">Твоя студия</h2><p data-i="p">31 окно — 31 день. Каждое окно открывает задание в твоей студии. Войди, чтобы твой путь сохранялся на любом устройстве.</p>
 <div id="gbtn" style="min-height:44px;margin:4px 0 6px"></div><div id="gerr" style="font:400 11px/1.4 'IBM Plex Sans',sans-serif;color:#E0452F;min-height:0"></div>
-<div id="hguest"><p style="margin:12px 0 8px;font-size:11px">или без входа — путь сохранится только на этом устройстве:</p><input id="hname" maxlength="40" autocomplete="off" placeholder="Имя"><button class="bx sm" id="hgo" type="button" aria-label="Start"><span class="in">box</span><span class="y">GO</span></button></div></div></div>
+<div id="hguest"><p style="margin:12px 0 8px;font-size:11px" data-i="g">или без входа — путь сохранится только на этом устройстве:</p><input id="hname" maxlength="40" autocomplete="off" placeholder="Имя" data-ip="name"><button class="bx sm" id="hgo" type="button" aria-label="Start"><span class="in">box</span><span class="y">GO</span></button></div></div></div>
 <button id="acct" type="button" hidden style="all:unset;position:fixed;right:18px;top:16px;z-index:3;cursor:pointer;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;border-radius:14px;background:var(--gls);border:1px solid #fff;box-shadow:var(--sh);font:400 8px 'JetBrains Mono',monospace;letter-spacing:.18em;color:#1d1d1f"><img id="acimg" alt="" style="width:22px;height:22px;border-radius:50%;object-fit:cover;background:#ddd"><span id="acname"></span></button>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>window.LANG=(()=>{const q=(location.search.match(/[?&]lang=(en|ru)/)||[])[1];if(q){try{localStorage.setItem('box31_lang',q)}catch(e){}return q}
+let s=null;try{s=localStorage.getItem('box31_lang')}catch(e){}return s||((navigator.language||'').toLowerCase().startsWith('ru')?'ru':'en')})();document.documentElement.lang=LANG;
+window.TR=(ru,en)=>LANG==='en'?en:ru;</script>
 <script src="days.js"></script>
-<script>try{const o=JSON.parse(localStorage.getItem("box31_override")||"null");if(o&&o.days&&o.v===window.BOX31.v){Object.assign(window.BOX31,o)}}catch(e){}</script>
+<script>if(LANG==='en')document.write('<script src="days_en.js"><\/script>')</script>
+<script>try{const o=JSON.parse(localStorage.getItem("box31_override")||"null");if(LANG!=="en"&&o&&o.days&&o.v===window.BOX31.v){Object.assign(window.BOX31,o)}}catch(e){}</script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -434,12 +438,12 @@ const dk=t=>new Date(t).toDateString();
 const open_=n=>ALL||n===1||!!S.done[n]||(!!S.done[n-1]&&dk(S.done[n-1])!==dk(Date.now()));
 const TH=D.thread||{},MAT=D.materials||[];
 const suggest=()=>{const g=((S.data.genre||'')+' '+(S.data.mood||'')+' '+(S.data.place||'')).toLowerCase();
- const r=[[/сказ|фэнт|волш|остров|облак/,'wire_cloth'],[/детект|нуар|трилл|тревож|ноч/,'card_black'],[/комед|празд|весел|ярк/,'paper'],[/фантаст|косм|sci|будущ|робот|город/,'card_stone'],[/драм|деревн|лес|дом|горы|пещер/,'wire_mache']];
+ const r=[[/сказ|фэнт|волш|остров|облак|fairy|fantas|magic|island|cloud/,'wire_cloth'],[/детект|нуар|трилл|тревож|ноч|myster|detect|noir|thrill|night|uneasy/,'card_black'],[/комед|празд|весел|ярк|comed|festiv|fun|bright/,'paper'],[/фантаст|косм|sci|будущ|робот|город|space|future|robot|city/,'card_stone'],[/драм|деревн|лес|дом|горы|пещер|drama|village|forest|house|mountain|cave/,'wire_mache']];
  for(const [re,id] of r)if(re.test(g))return id;return 'card_chalk'};
 const matOf=()=>MAT.find(m=>m.id===S.data.mat)||MAT.find(m=>m.id===suggest())||MAT[0];
-const lf=x=>x.charAt(0).toLowerCase()+x.slice(1);const fill=t=>{const d=S.data,v={name:S.me||'автор',genre:d.genre||'Твой жанр',style:d.style||'твой стиль',place:d.place||'твой мир',mood:d.mood||'твоё настроение',
- hero1:d.hero1||'твой герой',hero2:d.hero2||'второй герой',trait1:d.trait1||'со своим характером',trait2:d.trait2||'со своим характером',
- logline:d.logline||'твоя история',phrase:d.phrase||'…',matName:lf(matOf().name),matSuggest:lf((MAT.find(m=>m.id===suggest())||MAT[0]).name)};
+const lf=x=>x.charAt(0).toLowerCase()+x.slice(1);const fill=t=>{const d=S.data,v={name:S.me||TR('автор','author'),genre:d.genre||TR('Твой жанр','Your genre'),style:d.style||TR('твой стиль','your style'),place:d.place||TR('твой мир','your world'),mood:d.mood||TR('твоё настроение','your mood'),
+ hero1:d.hero1||TR('твой герой','your hero'),hero2:d.hero2||TR('второй герой','the second hero'),trait1:d.trait1||TR('со своим характером','one of a kind'),trait2:d.trait2||TR('со своим характером','one of a kind'),
+ logline:d.logline||TR('твоя история','your story'),phrase:d.phrase||'…',matName:lf(matOf().name),matSuggest:lf((MAT.find(m=>m.id===suggest())||MAT[0]).name)};
  const o=String(t||'').replace(/\{(\w+)\}/g,(_,k)=>v[k]??'');return o.charAt(0).toUpperCase()+o.slice(1)};
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let tt;const toast=m=>{const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)};
@@ -454,14 +458,14 @@ const who=()=>'YUO.CREATORBOX · 31';const meTag=()=>{document.querySelectorAll(
 // ---------- studio ----------
 const ready=n=>{const d=D.days[n],t=S.ticks[n]||[];return d.steps.every((_,i)=>t.includes(i))};
 const paint=()=>{const n=cur,d=D.days[n],c=chOf(n),t=S.ticks[n]||[];
- const left=31-n;$('sk').textContent=left>0?'ДО ПРЕМЬЕРЫ · '+left+' '+(left%10===1&&left%100!==11?'ДЕНЬ':(left%10>=2&&left%10<=4&&(left%100<10||left%100>=20)?'ДНЯ':'ДНЕЙ')):'ПРЕМЬЕРА · СЕГОДНЯ';$('sk').style.color=(left===15||left===7||left<=1)?'#E0452F':'';$('sno').textContent='DAY '+pad(n)+' / 31';$('st').textContent=d.t;
+ const left=31-n;$('sk').textContent=left>0?(LANG==='en'?'PREMIERE IN '+left+(left===1?' DAY':' DAYS'):'ДО ПРЕМЬЕРЫ · '+left+' '+(left%10===1&&left%100!==11?'ДЕНЬ':(left%10>=2&&left%10<=4&&(left%100<10||left%100>=20)?'ДНЯ':'ДНЕЙ'))):TR('ПРЕМЬЕРА · СЕГОДНЯ','PREMIERE · TODAY');$('sk').style.color=(left===15||left===7||left<=1)?'#E0452F':'';$('sno').textContent='DAY '+pad(n)+' / 31';$('st').textContent=d.t;
  $('sprog').innerHTML=Array.from({length:31},(_,i)=>'<i class="'+(S.done[i+1]?'on':(i+1===n?'now':''))+'"></i>').join('');
  $('sch').textContent=c.name.toUpperCase()+' · '+(n-c.from+1)+'/'+(c.to-c.from+1);
  $('sart').innerHTML=icons[n]||'';$('stask').textContent=d.task;$('smail').hidden=!d.mail;
  $('sshots').innerHTML=(S.shots[n]||[]).slice(-4).map(u=>'<img alt="" src="'+u+'">').join('');
  $('ssteps').innerHTML=d.steps.map((s,i)=>'<li class="'+(t.includes(i)?'on':'')+'" tabindex="0" role="checkbox" aria-checked="'+t.includes(i)+'" data-i="'+i+'"><i>'+pad(i+1)+'</i><span>'+s.replace(/</g,'&lt;')+'</span></li>').join('');
  $('stip').textContent=d.tip;
- const env=$('senv');env.hidden=!d.mail;env.classList.toggle('new',!!d.mail&&!S.read[n]);env.querySelector('b').textContent=S.read[n]?'ПЕРЕЧИТАТЬ':'ОТКРЫТЬ';$('slet').classList.remove('on');
+ const env=$('senv');env.hidden=!d.mail;env.classList.toggle('new',!!d.mail&&!S.read[n]);env.querySelector('b').textContent=S.read[n]?TR('ПЕРЕЧИТАТЬ','READ AGAIN'):TR('ОТКРЫТЬ','OPEN');$('slet').classList.remove('on');
  const th=TH[n]||{};$('syuo').querySelector('span').textContent=fill(th.yuo);
  $('sask').innerHTML=(th.ask||[]).map(([k,l,ph])=>'<label>'+esc(l.toUpperCase())+(ph==='material'
    ?'<select data-k="'+k+'">'+MAT.map(m=>'<option value="'+m.id+'"'+(matOf().id===m.id?' selected':'')+'>'+esc(m.name)+(m.id===suggest()?' · YUO':'')+'</option>').join('')+'</select>'
@@ -472,8 +476,8 @@ const paint=()=>{const n=cur,d=D.days[n],c=chOf(n),t=S.ticks[n]||[];
   const a=th.add,sel={base:'.plate',frame:'.house',skin:'.house',tex:'.house',props:'.prop',fig1:'.f1',fig2:'.f2',light:'.garl',strip:'.strip',cam:'.cam',ticket:'.ticket',say:'.say',mask:'.mask',shadow:'.shade',cut:'.cut',film:'.wave',curt:'.curt',gift:'.gift'}[a];
   if(sel)md.querySelectorAll(sel).forEach(e=>e.classList.add('nw'));
   $('ssay').textContent=S.data.phrase||'…';
-  $('stoday').textContent=th.label?'+ СЕГОДНЯ · '+fill(th.label).toUpperCase():'';
-  if(ks.includes('light'))$('scene').classList.add('lit');$('stk').innerHTML='<b>БИЛЕТ · ПРЕМЬЕРА</b>«'+esc(S.data.logline||d.t)+'»<br>ДЕНЬ 31 · '+esc((S.me||'').toUpperCase());
+  $('stoday').textContent=th.label?TR('+ СЕГОДНЯ · ','+ TODAY · ')+fill(th.label).toUpperCase():'';
+  if(ks.includes('light'))$('scene').classList.add('lit');$('stk').innerHTML='<b>'+TR('БИЛЕТ · ПРЕМЬЕРА','TICKET · PREMIERE')+'</b>«'+esc(S.data.logline||d.t)+'»<br>'+TR('ДЕНЬ 31 · ','DAY 31 · ')+esc((S.me||'').toUpperCase());
  }else{md.hidden=true;$('sart').style.display='';$('stask').style.display='';$('stoday').textContent=''}
  const r=ready(n);$('sph').classList.toggle('done',r||!!S.done[n]);
  const dot=$('sbox').querySelector('.dot');dot.className='dot '+(r||S.done[n]?'green':'red');};
@@ -486,8 +490,8 @@ const openLetter=()=>{const n=cur,d=D.days[n],th=TH[n]||{};
  const raw=fill(d.letter||((th.yuo||'')+'\n'+(d.steps||[]).map(x=>'— '+x).join('\n'))).split('\n').map(x=>x.trim()).filter(Boolean);
  const head=raw.shift()||d.t;let h='',ol=[];const flush=()=>{if(ol.length){h+='<ol>'+ol.map(x=>'<li><span>'+esc(x)+'</span></li>').join('')+'</ol>';ol=[]}};
  for(const l of raw){if(/^[—–-]\s*/.test(l))ol.push(l.replace(/^[—–-]\s*/,''));else{flush();h+='<p>'+esc(l)+'</p>'}}flush();
- $('slk').textContent='ПИСЬМО ОТ YUO · ДЕНЬ '+pad(n);$('slh').textContent=head;$('slb').innerHTML=h;$('slet').classList.add('on');
- S.read[n]=Date.now();save();const env=$('senv');env.classList.remove('new');env.querySelector('b').textContent='ПЕРЕЧИТАТЬ'};
+ $('slk').textContent=TR('ПИСЬМО ОТ YUO · ДЕНЬ ','LETTER FROM YUO · DAY ')+pad(n);$('slh').textContent=head;$('slb').innerHTML=h;$('slet').classList.add('on');
+ S.read[n]=Date.now();save();const env=$('senv');env.classList.remove('new');env.querySelector('b').textContent=TR('ПЕРЕЧИТАТЬ','READ AGAIN')};
 $('senv').onclick=openLetter;$('smail').style.cursor='pointer';$('smail').addEventListener('click',e=>{e.stopPropagation();openLetter()});
 $('slx').onclick=()=>$('slet').classList.remove('on');
 $('slet').addEventListener('click',e=>{if(e.target.id==='slet')$('slet').classList.remove('on')});
@@ -506,7 +510,7 @@ const openBoard=()=>{meTag();$('bk').textContent=who();const n=now();$('bno').te
  const d=D.days[n];h+='<div class="note"><b>DAY '+pad(n)+' · '+d.t.toUpperCase()+'</b>'+d.task+'</div>';
  for(const k of Object.keys(S.shots).map(Number).sort((a,b)=>a-b))for(const u of S.shots[k])h+='<div class="pic"><img alt="" src="'+u+'"></div>';
  for(const k of done)h+='<div class="tl" data-d="'+k+'"><span>'+pad(k)+'</span>'+(icons[k]||'')+'</div>';
- if(!done.length&&!Object.keys(S.shots).length)h+='<div class="empty">Здесь собирается всё, что ты кладёшь в box: фото, скетчи, пройденные окна.</div>';
+ if(!done.length&&!Object.keys(S.shots).length)h+='<div class="empty">'+TR('Здесь собирается всё, что ты кладёшь в box: фото, скетчи, пройденные окна.','Everything you put in the box gathers here: photos, sketches, finished windows.')+'</div>';
  $('bgrid').innerHTML=h;$('bhint').textContent=done.length+' → BOX';$('bdot').style.display=done.length?'':'none';show('board')};
 $('bgrid').addEventListener('click',e=>{const t=e.target.closest('.tl');if(t)openDay(+t.dataset.d)});
 setInterval(mark,60000);
@@ -524,7 +528,7 @@ tiles.forEach(t=>{
   t.style.setProperty('--x',x*100+'%');t.style.setProperty('--y',y*100+'%');
   t.style.setProperty('--rx',((.5-y)*14).toFixed(1)+'deg');t.style.setProperty('--ry',((x-.5)*14).toFixed(1)+'deg');
   t.classList.add('dn');down=true;if(navigator.vibrate)navigator.vibrate(6)};
- const up=go=>{if(!down)return;down=false;t.classList.remove('dn');if(!go)return;if(!open_(n)){t.classList.remove('wob');void t.offsetWidth;t.classList.add('wob');toast(S.done[n-1]?'ОКНО '+pad(n)+' ОТКРОЕТСЯ ЗАВТРА':'СНАЧАЛА ОКНО '+pad(now()));return}setTimeout(()=>openDay(n),170)};
+ const up=go=>{if(!down)return;down=false;t.classList.remove('dn');if(!go)return;if(!open_(n)){t.classList.remove('wob');void t.offsetWidth;t.classList.add('wob');toast(S.done[n-1]?TR('ОКНО '+pad(n)+' ОТКРОЕТСЯ ЗАВТРА','WINDOW '+pad(n)+' OPENS TOMORROW'):TR('СНАЧАЛА ОКНО ','FIRST WINDOW ')+pad(now()));return}setTimeout(()=>openDay(n),170)};
  t.addEventListener('pointerdown',e=>{t.setPointerCapture&&t.setPointerCapture(e.pointerId);press(e)});
  t.addEventListener('pointerup',e=>{const r=t.getBoundingClientRect();up(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)});
  t.addEventListener('pointercancel',()=>up(false));
@@ -539,7 +543,7 @@ const api=async(p,o={})=>{const r=await fetch(API+p,{...o,headers:{'Content-Type
  if(r.status===401){TOK='';localStorage.removeItem('box31_tok');ME=null;acct();throw new Error('401')}if(!r.ok)throw new Error(r.status);return r.json()};
 const slim=()=>({me:S.me,done:S.done,ticks:S.ticks,data:S.data,read:S.read});
 function push(){try{if(!TOK)return}catch(e){return}clearTimeout(pt);pt=setTimeout(()=>api('/box31/state',{method:'PUT',body:JSON.stringify({state:slim()})}).catch(()=>{}),700)}
-const acct=()=>{const b=$('acct');if(!ME){b.hidden=true;return}b.hidden=false;$('acimg').src=ME.picture||'';$('acname').textContent=(S.me||ME.name||'').toUpperCase()+' · ВЫЙТИ'};
+const acct=()=>{const b=$('acct');if(!ME){b.hidden=true;return}b.hidden=false;$('acimg').src=ME.picture||'';$('acname').textContent=(S.me||ME.name||'').toUpperCase()+TR(' · ВЫЙТИ',' · SIGN OUT')};
 const pull=async()=>{const r=await api('/box31/me');ME=r.user;const st=r.state||{};
  if(st.done||st.data||st.me){Object.assign(S,{me:st.me||S.me,done:st.done||{},ticks:st.ticks||{},data:st.data||{},read:st.read||{}})}
  else{if(!S.me)S.me=(ME.name||'').split(' ')[0];await api('/box31/state',{method:'PUT',body:JSON.stringify({state:slim()})})}
@@ -549,12 +553,15 @@ const pull=async()=>{const r=await api('/box31/me');ME=r.user;const st=r.state||
  try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}mark();acct();$('hello').classList.add('off')};
 const onCred=async c=>{$('gerr').textContent='';try{const r=await fetch(API+'/auth/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_token:c.credential})});
  if(!r.ok)throw new Error(r.status);const j=await r.json();TOK=j.session_token;localStorage.setItem('box31_tok',TOK);await pull()}
- catch(e){$('gerr').textContent='Не получилось войти. Попробуй ещё раз.'}};
+ catch(e){$('gerr').textContent=TR('Не получилось войти. Попробуй ещё раз.','Could not sign in. Please try again.')}};
 const gsi=(n=0)=>{if(window.google&&google.accounts&&google.accounts.id){try{google.accounts.id.initialize({client_id:GCID,callback:onCred,auto_select:true});
- google.accounts.id.renderButton($('gbtn'),{theme:'outline',size:'large',shape:'pill',text:'continue_with',locale:'ru',width:260})}catch(e){}}
+ google.accounts.id.renderButton($('gbtn'),{theme:'outline',size:'large',shape:'pill',text:'continue_with',locale:LANG,width:260})}catch(e){}}
  else if(n<40)setTimeout(()=>gsi(n+1),250)};
 $('acct').onclick=async()=>{try{await api('/auth/logout',{method:'POST'})}catch(e){}TOK='';localStorage.removeItem('box31_tok');ME=null;
  try{google.accounts.id.disableAutoSelect()}catch(e){}acct();$('hello').classList.remove('off');gsi()};
+
+if(LANG==='en'){const E={env:'LETTER FROM YUO',from:'FROM YUO',read:'GOT IT',h:'Your studio',p:'31 windows — 31 days. Each window opens a task in your studio. Sign in so your path is saved on every device.',g:'or without signing in — your path stays on this device only:',map:'WINDOW MAP'};
+ document.querySelectorAll('[data-i]').forEach(e=>{if(E[e.dataset.i])e.textContent=E[e.dataset.i]});const n=document.querySelector('[data-ip="name"]');if(n)n.placeholder='Name';}
 // ---------- first visit: your studio ----------
 gsi();if(TOK){pull().catch(()=>{if(!S.me)$('hello').classList.remove('off')})}else if(!S.me){$('hello').classList.remove('off')}
 const go=()=>{const v=$('hname').value.trim();if(!v){$('hname').focus();return}S.me=v;save();$('hello').classList.add('off')};
