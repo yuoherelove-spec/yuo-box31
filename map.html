@@ -84,13 +84,13 @@ const base=JSON.parse(JSON.stringify(window.BOX31));
 let E;try{E=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){E=null}
 const fresh=()=>{const b=JSON.parse(JSON.stringify(base));const ch={};
  for(let n=1;n<=31;n++){const c=b.challenges.find(c=>n>=c.from&&n<=c.to);ch[n]=c?c.id:b.challenges[0].id}
- return {challenges:b.challenges.map(c=>({id:c.id,name:c.name})),dayCh:ch,days:b.days,thread:b.thread,notes:{}}};
-if(!E||!E.dayCh)E=fresh();
+ return {v:b.v,challenges:b.challenges.map(c=>({id:c.id,name:c.name})),dayCh:ch,days:b.days,thread:b.thread,notes:{}}};
+if(!E||!E.dayCh||E.v!==base.v)E=fresh();
 let sel=1,dirty=false;
 const pad=n=>String(n).padStart(2,'0');
 const esc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const chIdx=id=>E.challenges.findIndex(c=>c.id===id);
-const ADD={base:'основание и стены',roof:'крыша',holes:'арка и окна',props:'предметы мира',fig1:'герой 1',fig2:'герой 2',stand:'подставки',light:'свет внутри',strip:'раскадровка',cam:'точка камеры',rec:'съёмка',say:'фраза',mask:'маска от YUO',shadow:'театр теней',cut:'монтаж',sound:'звук',prem:'премьера',gift:'подарок YUO'};
+const ADD={base:'основание',frame:'каркас',skin:'обтяжка, арка и окна',tex:'фактура',fig1:'герой 1',fig2:'герой 2',props:'детали и подставки',light:'украшение · свет',strip:'раскадровка',cam:'точка камеры',ticket:'билеты',say:'голос и фраза',mask:'маска от YUO',cut:'монтаж',film:'фильм готов',shadow:'театр теней',curt:'зал готов',gift:'премьера'};
 // ---------- timeline ----------
 const drawRows=()=>{
  $('rows').innerHTML=E.challenges.map((c,ci)=>{
@@ -140,12 +140,12 @@ $('rows').addEventListener('drop',e=>{e.preventDefault();const t=e.target.closes
  if(t&&+t.dataset.n!==dn)swap(dn,+t.dataset.n);else if(!t&&l){E.dayCh[dn]=l.dataset.lane;sel=dn;touch();draw()}dn=0});
 // save / export
 const pack=()=>{const ch=E.challenges.map(c=>{const ds=[];for(let n=1;n<=31;n++)if(E.dayCh[n]===c.id)ds.push(n);return {id:c.id,name:c.name,from:ds[0]||0,to:ds[ds.length-1]||0}}).filter(c=>c.from);
- return {challenges:ch,days:E.days,thread:E.thread,materials:base.materials,notes:E.notes}};
+ return {v:base.v,premiere:base.premiere,challenges:ch,days:E.days,thread:E.thread,materials:base.materials,notes:E.notes}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(E));localStorage.setItem('box31_override',JSON.stringify(pack()))}catch(e){}dirty=false;$('saved').classList.add('on')};
 $('bsave').onclick=save;
 $('bapp').onclick=()=>{save();location.href='index.html'+location.search};
 $('bdl').onclick=()=>{save();const p=pack();
- const txt='// YUO.creatorBOX 31 — days, edited in the window map ('+new Date().toLocaleString('ru')+')\nwindow.BOX31 = '+JSON.stringify({challenges:p.challenges,days:p.days},null,1)+';\nwindow.BOX31.materials = '+JSON.stringify(p.materials,null,1)+';\nwindow.BOX31.thread = '+JSON.stringify(p.thread,null,1)+';\nwindow.BOX31.notes = '+JSON.stringify(p.notes,null,1)+';\n';
+ const txt='// YUO.creatorBOX 31 — days, edited in the window map ('+new Date().toLocaleString('ru')+')\nwindow.BOX31 = '+JSON.stringify({v:p.v,premiere:p.premiere,challenges:p.challenges,days:p.days},null,1)+';\nwindow.BOX31.materials = '+JSON.stringify(p.materials,null,1)+';\nwindow.BOX31.thread = '+JSON.stringify(p.thread,null,1)+';\nwindow.BOX31.notes = '+JSON.stringify(p.notes,null,1)+';\n';
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/javascript'}));a.download='days.js';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 $('breset').onclick=()=>{if(!confirmReset())return;E=fresh();localStorage.removeItem(KEY);localStorage.removeItem('box31_override');sel=1;draw();$('saved').classList.remove('on')};
 let armed=0;const confirmReset=()=>{const b=$('breset');if(Date.now()-armed<3000){b.textContent='ВЕРНУТЬ ИСХОДНОЕ';return true}armed=Date.now();b.textContent='ЕЩЁ РАЗ — ТОЧНО?';setTimeout(()=>b.textContent='ВЕРНУТЬ ИСХОДНОЕ',3000);return false};

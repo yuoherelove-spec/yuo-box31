@@ -161,10 +161,17 @@ html,body{margin:0;height:100%;background:#EEEDE9;overflow:hidden;-webkit-tap-hi
 .model{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none}
 .model .plate{position:absolute;left:50%;bottom:24px;width:190px;height:10px;margin-left:-95px;border-radius:5px;background:linear-gradient(#fff,#E3E6EC);box-shadow:0 2px 0 rgba(205,209,217,.85),0 10px 14px -8px rgba(40,44,60,.3)}
 .model .house{bottom:34px;transform:scale(.82);transform-origin:50% 100%}
-.model .house .roof,.model .house .ar,.model .house .wn,.model .prop,.model .fig,.model .stand,.model .strip,.model .cam,.model .say,.model .mask,.model .shade,.model .cut,.model .wave,.model .curt,.model .gift{display:none}
-.m-roof .house .roof,.m-holes .house .ar,.m-holes .house .wn,.m-props .prop,.m-fig1 .fig.f1,.m-fig2 .fig.f2,.m-stand .stand,.m-strip .strip,.m-cam .cam,.m-say .say,.m-mask .mask,.m-shadow .shade,.m-cut .cut,.m-sound .wave,.m-prem .curt,.m-gift .gift{display:block}
+.model .house,.model .house .ar,.model .house .wn,.model .prop,.model .fig,.model .stand,.model .strip,.model .cam,.model .say,.model .mask,.model .shade,.model .cut,.model .wave,.model .curt,.model .gift,.model .garl,.model .ticket{display:none}
+.m-frame .house,.m-skin .house .ar,.m-skin .house .wn,.m-props .prop,.m-props .stand,.m-fig1 .fig.f1,.m-fig2 .fig.f2,.m-strip .strip,.m-cam .cam,.m-say .say,.m-mask .mask,.m-shadow .shade,.m-cut .cut,.m-film .wave,.m-curt .curt,.m-gift .gift,.m-light .garl,.m-ticket.tk-on .ticket{display:block}
 .model .house .roof{visibility:visible}
-.model:not(.m-roof) .house .body{border-radius:6px}
+.m-frame:not(.m-skin) .house{filter:none}
+.m-frame:not(.m-skin) .house .body{background:transparent!important;outline:1.6px dashed #8d8f96;outline-offset:-1px}
+.m-frame:not(.m-skin) .house .roof{background:linear-gradient(to top left,transparent calc(50% - 1px),#8d8f96 calc(50% - 1px),#8d8f96 calc(50% + 1px),transparent calc(50% + 1px)) left/50% 100% no-repeat,linear-gradient(to top right,transparent calc(50% - 1px),#8d8f96 calc(50% - 1px),#8d8f96 calc(50% + 1px),transparent calc(50% + 1px)) right/50% 100% no-repeat!important}
+.model .garl{position:absolute;left:50%;bottom:150px;width:120px;margin-left:-60px;height:10px;background:radial-gradient(circle,#FFD08A 2.2px,transparent 2.8px) 0 0/15px 10px;filter:drop-shadow(0 0 4px rgba(255,200,120,.9))}
+.model .ticket{position:absolute;left:18px;top:56px;width:92px;padding:6px 8px;background:#FFF8E6;border:1px dashed #E0452F;border-radius:6px;font:400 6.5px/1.5 'JetBrains Mono',monospace;letter-spacing:.14em;color:#1d1d1f;transform:rotate(-4deg);box-shadow:0 6px 10px -6px rgba(40,44,60,.4)}
+.model .ticket b{display:block;color:#E0452F;font-weight:400}
+.w-mache .house .body,.w-mache .house .roof{background:repeating-linear-gradient(35deg,rgba(29,29,31,.07) 0 3px,transparent 3px 9px),repeating-linear-gradient(-50deg,rgba(29,29,31,.05) 0 2px,transparent 2px 11px),linear-gradient(170deg,#F2EEE4,#DCD6C9)}
+.w-cloth .house .body,.w-cloth .house .roof{background:repeating-linear-gradient(0deg,rgba(29,29,31,.06) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(29,29,31,.06) 0 1px,transparent 1px 4px),linear-gradient(170deg,#FDFCF8,#ECE9E2)}
 .model .prop{position:absolute;left:calc(50% - 98px);bottom:34px;width:26px;height:22px;background:linear-gradient(160deg,#fff,#E3E6EC);clip-path:polygon(0 100%,0 66%,33% 66%,33% 33%,66% 33%,66% 0,100% 0,100% 100%);filter:drop-shadow(0 2px 0 rgba(205,209,217,.9))}
 .model .fig{bottom:34px}
 .model .fig.f1{left:calc(50% + 64px)}
@@ -337,7 +344,7 @@ html,body{margin:0;height:100%;background:#EEEDE9;overflow:hidden;-webkit-tap-hi
  <div class="scene" id="scene" role="button" tabindex="0" aria-label="Light">
   <i class="fc a"></i><i class="fc b"></i><i class="fc c"></i><i class="fc d"></i>
   <span class="tk" id="sch"></span><span class="rec">REC</span><i class="halo"></i>
-  <div class="art" id="sart"></div><div class="model" id="smodel" hidden><i class="shade"></i><i class="strip"></i><i class="curt l"></i><i class="curt r"></i><i class="plate"></i><div class="house"><div class="roof"></div><div class="body"><i class="wn l"></i><i class="wn r"></i><i class="ar"></i></div></div><i class="mask"></i><i class="prop"></i><i class="stand s1"></i><i class="stand s2"></i><i class="fig f1"></i><i class="fig f2"></i><span class="say" id="ssay"></span><i class="cam"></i><i class="wave"></i><i class="gift"></i><i class="cut"></i></div><span class="today" id="stoday"></span><div class="shots" id="sshots"></div>
+  <div class="art" id="sart"></div><div class="model" id="smodel" hidden><i class="shade"></i><i class="strip"></i><i class="curt l"></i><i class="curt r"></i><i class="plate"></i><div class="house"><div class="roof"></div><div class="body"><i class="wn l"></i><i class="wn r"></i><i class="ar"></i></div></div><i class="mask"></i><i class="prop"></i><i class="stand s1"></i><i class="stand s2"></i><i class="fig f1"></i><i class="fig f2"></i><span class="say" id="ssay"></span><i class="cam"></i><i class="garl"></i><span class="ticket" id="stk"></span><i class="wave"></i><i class="gift"></i><i class="cut"></i></div><span class="today" id="stoday"></span><div class="shots" id="sshots"></div>
   <button class="add" id="sadd" type="button">+ BOX</button><span class="mail" id="smail" hidden>✉ YUO</span>
   <span class="task" id="stask"></span>
  </div>
@@ -357,7 +364,7 @@ html,body{margin:0;height:100%;background:#EEEDE9;overflow:hidden;-webkit-tap-hi
 <a id="tomap" href="map.html" style="position:fixed;left:18px;bottom:22px;z-index:3;font:400 9px 'JetBrains Mono',monospace;letter-spacing:.2em;color:#1d1d1f;text-decoration:none;padding:9px 12px;border-radius:11px;background:var(--gls);border:1px solid #fff;box-shadow:var(--sh)">КАРТА ОКОН</a>
 <div id="hello" class="off"><div class="card"><div class="k">YUO.CREATORBOX · 31</div><h2>Твоя студия</h2><p>31 окно — 31 день. Каждое окно открывает задание в твоей студии. Как тебя зовут?</p><input id="hname" maxlength="40" autocomplete="off" placeholder="Имя"><button class="bx sm" id="hgo" type="button" aria-label="Start"><span class="in">box</span><span class="y">GO</span></button></div></div>
 <script src="days.js"></script>
-<script>try{const o=JSON.parse(localStorage.getItem("box31_override")||"null");if(o&&o.days){Object.assign(window.BOX31,o)}}catch(e){}</script>
+<script>try{const o=JSON.parse(localStorage.getItem("box31_override")||"null");if(o&&o.days&&o.v===window.BOX31.v){Object.assign(window.BOX31,o)}}catch(e){}</script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -379,9 +386,9 @@ const dk=t=>new Date(t).toDateString();
 const open_=n=>ALL||n===1||!!S.done[n]||(!!S.done[n-1]&&dk(S.done[n-1])!==dk(Date.now()));
 const TH=D.thread||{},MAT=D.materials||[];
 const suggest=()=>{const g=((S.data.genre||'')+' '+(S.data.mood||'')+' '+(S.data.place||'')).toLowerCase();
- const r=[[/сказ|фэнт|волш|остров|облак/,'chalk'],[/детект|нуар|трилл|тревож|ноч/,'black'],[/комед|празд|весел|ярк/,'paper'],[/фантаст|косм|sci|будущ|робот/,'foil'],[/драм|деревн|лес|дом/,'kraft']];
- for(const [re,id] of r)if(re.test(g))return id;return 'stone'};
-const matOf=()=>MAT.find(m=>m.id===(S.data.mat||suggest()))||MAT[0];
+ const r=[[/сказ|фэнт|волш|остров|облак/,'wire_cloth'],[/детект|нуар|трилл|тревож|ноч/,'card_black'],[/комед|празд|весел|ярк/,'paper'],[/фантаст|косм|sci|будущ|робот|город/,'card_stone'],[/драм|деревн|лес|дом|горы|пещер/,'wire_mache']];
+ for(const [re,id] of r)if(re.test(g))return id;return 'card_chalk'};
+const matOf=()=>MAT.find(m=>m.id===S.data.mat)||MAT.find(m=>m.id===suggest())||MAT[0];
 const fill=t=>{const d=S.data,v={name:S.me||'автор',genre:d.genre||'Твой жанр',style:d.style||'твой стиль',place:d.place||'твой мир',mood:d.mood||'твоё настроение',
  hero1:d.hero1||'твой герой',hero2:d.hero2||'второй герой',trait1:d.trait1||'со своим характером',trait2:d.trait2||'со своим характером',
  logline:d.logline||'твоя история',phrase:d.phrase||'…',matName:matOf().name.toLowerCase(),matSuggest:(MAT.find(m=>m.id===suggest())||MAT[0]).name.toLowerCase()};
@@ -399,7 +406,7 @@ const who=()=>'YUO.CREATORBOX · 31';const meTag=()=>{document.querySelectorAll(
 // ---------- studio ----------
 const ready=n=>{const d=D.days[n],t=S.ticks[n]||[];return d.steps.every((_,i)=>t.includes(i))};
 const paint=()=>{const n=cur,d=D.days[n],c=chOf(n),t=S.ticks[n]||[];
- $('sk').textContent=who();$('sno').textContent='DAY '+pad(n)+' / 31';$('st').textContent=d.t;
+ const left=31-n;$('sk').textContent=left>0?'ДО ПРЕМЬЕРЫ · '+left+' '+(left%10===1&&left%100!==11?'ДЕНЬ':(left%10>=2&&left%10<=4&&(left%100<10||left%100>=20)?'ДНЯ':'ДНЕЙ')):'ПРЕМЬЕРА · СЕГОДНЯ';$('sk').style.color=(left===15||left===7||left<=1)?'#E0452F':'';$('sno').textContent='DAY '+pad(n)+' / 31';$('st').textContent=d.t;
  $('sprog').innerHTML=Array.from({length:31},(_,i)=>'<i class="'+(S.done[i+1]?'on':(i+1===n?'now':''))+'"></i>').join('');
  $('sch').textContent=c.name.toUpperCase()+' · '+(n-c.from+1)+'/'+(c.to-c.from+1);
  $('sart').innerHTML=icons[n]||'';$('stask').textContent=d.task;$('smail').hidden=!d.mail;
@@ -411,13 +418,13 @@ const paint=()=>{const n=cur,d=D.days[n],c=chOf(n),t=S.ticks[n]||[];
    ?'<select data-k="'+k+'">'+MAT.map(m=>'<option value="'+m.id+'"'+(matOf().id===m.id?' selected':'')+'>'+esc(m.name)+(m.id===suggest()?' · YUO':'')+'</option>').join('')+'</select>'
    :'<input data-k="'+k+'" value="'+esc(S.data[k]||'')+'" placeholder="'+esc(ph)+'">')+'</label>').join('');
  const md=$('smodel');if(n>=14){md.hidden=false;$('sart').style.display='none';$('stask').style.display='none';
-  md.className='model w-'+matOf().wall+' '+Object.keys(TH).map(Number).filter(k=>k<=n&&TH[k].add).map(k=>'m-'+TH[k].add).join(' ');
+  const ks=Object.keys(TH).map(Number).filter(k=>k<=n&&TH[k].add).map(k=>TH[k].add);md.className='model'+(ks.includes('tex')?' w-'+matOf().wall:'')+' '+Object.keys(TH).map(Number).filter(k=>k<=n&&TH[k].add).map(k=>'m-'+TH[k].add).join(' ')+(n===24||n===30?' tk-on':'');
   md.querySelectorAll('.nw').forEach(e=>e.classList.remove('nw'));
-  const a=th.add,sel={base:'.house',roof:'.roof',holes:'.ar',props:'.prop',fig1:'.f1',fig2:'.f2',stand:'.stand',light:'.house',strip:'.strip',cam:'.cam',rec:null,say:'.say',mask:'.mask',shadow:'.shade',cut:'.cut',sound:'.wave',prem:'.curt',gift:'.gift'}[a];
+  const a=th.add,sel={base:'.plate',frame:'.house',skin:'.house',tex:'.house',props:'.prop',fig1:'.f1',fig2:'.f2',light:'.garl',strip:'.strip',cam:'.cam',ticket:'.ticket',say:'.say',mask:'.mask',shadow:'.shade',cut:'.cut',film:'.wave',curt:'.curt',gift:'.gift'}[a];
   if(sel)md.querySelectorAll(sel).forEach(e=>e.classList.add('nw'));
   $('ssay').textContent=S.data.phrase||'…';
   $('stoday').textContent=th.label?'+ СЕГОДНЯ · '+fill(th.label).toUpperCase():'';
-  if(n>=21)$('scene').classList.add('lit');
+  if(ks.includes('light'))$('scene').classList.add('lit');$('stk').innerHTML='<b>БИЛЕТ · ПРЕМЬЕРА</b>«'+esc(S.data.logline||d.t)+'»<br>ДЕНЬ 31 · '+esc((S.me||'').toUpperCase());
  }else{md.hidden=true;$('sart').style.display='';$('stask').style.display='';$('stoday').textContent=''}
  const r=ready(n);$('sph').classList.toggle('done',r||!!S.done[n]);
  const dot=$('sbox').querySelector('.dot');dot.className='dot '+(r||S.done[n]?'green':'red');};
