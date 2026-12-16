@@ -354,8 +354,10 @@ html,body{margin:0;height:100%;background:#EEEDE9;overflow:hidden;-webkit-tap-hi
  <button class="bx sm" type="button" aria-label="YUO box"><span class="in">box</span><span class="y">YUO</span><i class="dot green" id="bdot"></i></button>
 </div></div>
 <div id="toast"></div>
+<a id="tomap" href="map.html" style="position:fixed;left:18px;bottom:22px;z-index:3;font:400 9px 'JetBrains Mono',monospace;letter-spacing:.2em;color:#1d1d1f;text-decoration:none;padding:9px 12px;border-radius:11px;background:var(--gls);border:1px solid #fff;box-shadow:var(--sh)">КАРТА ОКОН</a>
 <div id="hello" class="off"><div class="card"><div class="k">YUO.CREATORBOX · 31</div><h2>Твоя студия</h2><p>31 окно — 31 день. Каждое окно открывает задание в твоей студии. Как тебя зовут?</p><input id="hname" maxlength="40" autocomplete="off" placeholder="Имя"><button class="bx sm" id="hgo" type="button" aria-label="Start"><span class="in">box</span><span class="y">GO</span></button></div></div>
 <script src="days.js"></script>
+<script>try{const o=JSON.parse(localStorage.getItem("box31_override")||"null");if(o&&o.days){Object.assign(window.BOX31,o)}}catch(e){}</script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -372,7 +374,7 @@ const size=()=>{const nw=innerWidth<700,s=nw?Math.min(innerWidth/740,innerHeight
 addEventListener('resize',size);size();
 const pad=n=>String(n).padStart(2,'0');
 if(!S.data)S.data={};
-const ALL=/[?&](all|mentor)\b/.test(location.search);
+const ALL=/[?&](all|mentor)\b/.test(location.search);if(ALL){const a=$('tomap');a.hidden=false;a.href='map.html'+location.search}
 const dk=t=>new Date(t).toDateString();
 const open_=n=>ALL||n===1||!!S.done[n]||(!!S.done[n-1]&&dk(S.done[n-1])!==dk(Date.now()));
 const TH=D.thread||{},MAT=D.materials||[];

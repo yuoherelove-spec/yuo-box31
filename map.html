@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YUO.creatorBOX 31 · карта окон</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1d1f;--mute:#6d6e74;--red:#E0452F;--bg:#EEEDE9;
+ --gls:linear-gradient(150deg,rgba(255,255,255,.80) 0%,rgba(246,247,250,.58) 55%,rgba(232,236,242,.62) 100%);
+ --sh:inset 0 1px 0 #fff,inset 0 -8px 14px rgba(140,150,170,.16),0 3px 0 rgba(205,209,217,.85),0 16px 26px -14px rgba(40,44,60,.30)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:'JetBrains Mono',ui-monospace,monospace;
+ background:linear-gradient(rgba(29,29,31,.035) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(29,29,31,.035) 1px,transparent 1px) 0 0/24px 24px,var(--bg)}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 22px;background:rgba(238,237,233,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(29,29,31,.12)}
+header .k{font-size:9px;letter-spacing:.3em;color:var(--mute)}
+header h1{margin:0;font-weight:400;font-size:17px;letter-spacing:.08em;flex:1;min-width:200px}
+.btn{all:unset;cursor:pointer;font-size:9px;letter-spacing:.18em;padding:9px 12px;border-radius:11px;background:var(--gls);border:1px solid #fff;box-shadow:var(--sh)}
+.btn:active{transform:translateY(2px)}
+.btn.red{background:var(--red);color:#fff;border-color:var(--ink)}
+.saved{font-size:9px;letter-spacing:.18em;color:#23935A;opacity:0;transition:.3s}.saved.on{opacity:1}
+main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:22px;padding:22px}
+@media (max-width:900px){main{grid-template-columns:1fr}#ed{position:static!important;max-height:none!important}}
+.hint{font:400 12px/1.5 'IBM Plex Sans',sans-serif;color:var(--mute);margin:0 0 16px}
+/* timeline */
+.row{margin-bottom:18px}
+.row .rh{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.row .rh i{width:10px;height:10px;border-radius:3px}
+.row .rh input{font:400 11px 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;border:0;background:transparent;color:var(--ink);padding:3px 0;border-bottom:1px dashed rgba(29,29,31,.25);outline:none;min-width:220px}
+.row .rh span{font-size:9px;letter-spacing:.16em;color:var(--mute)}
+.lane{display:flex;flex-wrap:wrap;gap:10px;padding:10px;border-radius:16px;background:rgba(255,255,255,.35);min-height:96px}
+.lane.over{outline:1.5px dashed var(--red)}
+.tile{position:relative;width:104px;min-height:104px;padding:20px 8px 8px;border-radius:14px;background:var(--gls);border:1px solid #fff;box-shadow:var(--sh);cursor:grab;display:flex;flex-direction:column;align-items:center;gap:5px;transition:transform .15s}
+.tile:hover{transform:translateY(-2px)}
+.tile.sel{outline:2px solid var(--ink);outline-offset:2px}
+.tile.drag{opacity:.4}
+.tile.drop{box-shadow:0 0 0 2px var(--red),var(--sh)}
+.tile .n{position:absolute;left:8px;top:6px;font-size:8px;letter-spacing:.08em;color:#8d8f96}
+.tile .m{position:absolute;right:7px;top:5px;font-size:8px;color:#fff;background:var(--red);border-radius:5px;padding:1px 4px}
+.tile .nt{position:absolute;right:7px;bottom:6px;width:7px;height:7px;border-radius:50%;background:#F2C230}
+.tile svg{width:34px;height:34px;flex:none}
+.tile b{font:500 10.5px/1.25 'IBM Plex Sans',sans-serif;text-align:center;letter-spacing:0}
+.tile em{font:400 8px 'JetBrains Mono',monospace;color:#c0442f;letter-spacing:.1em;font-style:normal;text-align:center}
+/* editor */
+#ed{position:sticky;top:78px;max-height:calc(100vh - 100px);overflow:auto;padding:18px;border-radius:22px;background:var(--gls);border:1px solid #fff;box-shadow:var(--sh)}
+#ed .top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+#ed .top svg{width:46px;height:46px}
+#ed .top .no{font-size:9px;letter-spacing:.24em;color:var(--mute)}
+#ed .top h2{margin:2px 0 0;font-weight:400;font-size:16px;letter-spacing:.06em}
+#ed .mv{margin-left:auto;display:flex;gap:6px}
+#ed label{display:block;font-size:8px;letter-spacing:.22em;color:var(--mute);margin:12px 0 5px}
+#ed input,#ed textarea,#ed select{width:100%;font:400 13px/1.5 'IBM Plex Sans',sans-serif;padding:9px 11px;border-radius:10px;border:1px solid rgba(29,29,31,.14);background:rgba(255,255,255,.85);outline:none;color:var(--ink);resize:vertical}
+#ed textarea{min-height:64px}
+#ed .yuo{background:#FFF8E6}
+#ed .note{background:#FFFBEA;border-color:#F2C230}
+#ed .ask{font:400 11px/1.6 'IBM Plex Sans',sans-serif;color:var(--mute)}
+#ed .chk{display:flex;align-items:center;gap:8px;font:400 12px 'IBM Plex Sans',sans-serif;color:var(--ink);letter-spacing:0;margin-top:12px}
+#ed .chk input{width:auto}
+.vars{font:400 10.5px/1.6 'IBM Plex Sans',sans-serif;color:var(--mute);margin-top:4px}
+.vars code{font:400 10px 'JetBrains Mono',monospace;background:rgba(255,255,255,.7);padding:1px 4px;border-radius:4px}
+</style></head><body>
+<header>
+ <div><div class="k">YUO.CREATORBOX · 31</div></div>
+ <h1>Карта окон · что за чем</h1>
+ <span class="saved" id="saved">СОХРАНЕНО ✓</span>
+ <button class="btn red" id="bsave" type="button">СОХРАНИТЬ</button>
+ <button class="btn" id="bapp" type="button">ОТКРЫТЬ ПРИЛОЖЕНИЕ</button>
+ <button class="btn" id="bdl" type="button">СКАЧАТЬ DAYS.JS</button>
+ <button class="btn" id="breset" type="button">ВЕРНУТЬ ИСХОДНОЕ</button>
+</header>
+<main>
+ <section>
+  <p class="hint">Все 31 окно по порядку, по испытаниям. Перетащите окно на другое — они поменяются местами (иконка остаётся на своём месте руки, переезжает содержание дня). Перетащите в другое испытание — день перейдёт туда. Нажмите на окно, чтобы дописать его справа. Жёлтая точка — ваша заметка, ✉ — письмо от YUO.</p>
+  <div id="rows"></div>
+ </section>
+ <aside id="ed"></aside>
+</main>
+<script src="days.js"></script>
+<script src="icons.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),IC=window.BOX31_ICONS||{};
+const KEY='box31_edits',COL=['#E0452F','#F2C230','#2F7BE0','#3DBE7A','#8A6CF0','#F07AB0','#F27A2E','#5BD1E6'];
+const base=JSON.parse(JSON.stringify(window.BOX31));
+let E;try{E=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){E=null}
+const fresh=()=>{const b=JSON.parse(JSON.stringify(base));const ch={};
+ for(let n=1;n<=31;n++){const c=b.challenges.find(c=>n>=c.from&&n<=c.to);ch[n]=c?c.id:b.challenges[0].id}
+ return {challenges:b.challenges.map(c=>({id:c.id,name:c.name})),dayCh:ch,days:b.days,thread:b.thread,notes:{}}};
+if(!E||!E.dayCh)E=fresh();
+let sel=1,dirty=false;
+const pad=n=>String(n).padStart(2,'0');
+const esc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const chIdx=id=>E.challenges.findIndex(c=>c.id===id);
+const ADD={base:'основание и стены',roof:'крыша',holes:'арка и окна',props:'предметы мира',fig1:'герой 1',fig2:'герой 2',stand:'подставки',light:'свет внутри',strip:'раскадровка',cam:'точка камеры',rec:'съёмка',say:'фраза',mask:'маска от YUO',shadow:'театр теней',cut:'монтаж',sound:'звук',prem:'премьера',gift:'подарок YUO'};
+// ---------- timeline ----------
+const drawRows=()=>{
+ $('rows').innerHTML=E.challenges.map((c,ci)=>{
+  const ds=[];for(let n=1;n<=31;n++)if(E.dayCh[n]===c.id)ds.push(n);
+  const rng=ds.length?('ДНИ '+pad(ds[0])+'–'+pad(ds[ds.length-1])+' · '+ds.length):'ПУСТО';
+  return '<div class="row"><div class="rh"><i style="background:'+COL[ci%COL.length]+'"></i><input data-ch="'+c.id+'" value="'+esc(c.name)+'"><span>'+rng+'</span></div><div class="lane" data-lane="'+c.id+'">'+
+   ds.map(n=>{const d=E.days[n]||{},th=E.thread[n]||{};return '<div class="tile'+(n===sel?' sel':'')+'" draggable="true" data-n="'+n+'"><span class="n">'+pad(n)+'</span>'+(d.mail?'<span class="m">✉</span>':'')+(E.notes[n]?'<i class="nt"></i>':'')+(IC[n]||'')+'<b>'+esc(d.t)+'</b>'+(th.add?'<em>+ '+esc(ADD[th.add]||th.add)+'</em>':'')+'</div>'}).join('')+
+   '</div></div>'}).join('');
+};
+// ---------- editor ----------
+const drawEd=()=>{const n=sel,d=E.days[n]||{},th=E.thread[n]||{};
+ $('ed').innerHTML='<div class="top">'+(IC[n]||'')+'<div><div class="no">ОКНО '+pad(n)+' / 31</div><h2>'+esc(d.t)+'</h2></div><div class="mv"><button class="btn" data-mv="-1" type="button" title="Поменять с предыдущим">←</button><button class="btn" data-mv="1" type="button" title="Поменять со следующим">→</button></div></div>'+
+ '<label>ИСПЫТАНИЕ</label><select data-f="ch">'+E.challenges.map(c=>'<option value="'+c.id+'"'+(E.dayCh[n]===c.id?' selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select>'+
+ '<label>НАЗВАНИЕ ДНЯ</label><input data-f="t" value="'+esc(d.t)+'">'+
+ '<label>ЗАДАНИЕ</label><textarea data-f="task">'+esc(d.task)+'</textarea>'+
+ '<label>ШАГИ · ОДИН В СТРОКЕ</label><textarea data-f="steps" style="min-height:110px">'+esc((d.steps||[]).join('\n'))+'</textarea>'+
+ '<label>НАПУТСТВИЕ · TIP</label><textarea data-f="tip">'+esc(d.tip)+'</textarea>'+
+ '<label>ОТ YUO · ЛИЧНАЯ ЗАПИСКА</label><textarea class="yuo" data-f="yuo">'+esc(th.yuo)+'</textarea>'+
+ '<div class="vars">Подставляется из ответов человека: <code>{name}</code> <code>{genre}</code> <code>{place}</code> <code>{mood}</code> <code>{hero1}</code> <code>{trait1}</code> <code>{hero2}</code> <code>{trait2}</code> <code>{logline}</code> <code>{phrase}</code> <code>{matName}</code></div>'+
+ '<label>ЭЛЕМЕНТ МАКЕТА В ЭТОТ ДЕНЬ</label><select data-f="add"><option value="">— нет —</option>'+Object.entries(ADD).map(([k,v])=>'<option value="'+k+'"'+(th.add===k?' selected':'')+'>'+v+'</option>').join('')+'</select>'+
+ (th.ask&&th.ask.length?'<label>ВОПРОСЫ ЧЕЛОВЕКУ</label><div class="ask">'+th.ask.map(a=>esc(a[1])).join(' · ')+'</div>':'')+
+ '<label class="chk"><input type="checkbox" data-f="mail"'+(d.mail?' checked':'')+'> В этот день приходит письмо / сюрприз от YUO</label>'+
+ '<label>ЗАМЕТКА МЕНТОРА · ДЛЯ СЕБЯ</label><textarea class="note" data-f="note" placeholder="Что дописать, что проверить, идеи…">'+esc(E.notes[n])+'</textarea>';
+};
+const draw=()=>{drawRows();drawEd()};
+const touch=()=>{dirty=true;$('saved').classList.remove('on')};
+$('ed').addEventListener('input',e=>{const f=e.target.dataset.f;if(!f)return;const n=sel,v=e.target.type==='checkbox'?e.target.checked:e.target.value;
+ const d=E.days[n]=E.days[n]||{},th=E.thread[n]=E.thread[n]||{};
+ if(f==='steps')d.steps=v.split('\n').map(s=>s.trim()).filter(Boolean);
+ else if(f==='yuo')th.yuo=v;else if(f==='add'){if(v)th.add=v,th.label=ADD[v];else{delete th.add;delete th.label}}
+ else if(f==='note'){if(v.trim())E.notes[n]=v;else delete E.notes[n]}
+ else if(f==='ch')E.dayCh[n]=v;else if(f==='mail')d.mail=v;else d[f]=v;
+ touch();drawRows();if(f==='t')$('ed').querySelector('h2').textContent=v});
+const swap=(a,b)=>{if(a===b||b<1||b>31)return;[E.days[a],E.days[b]]=[E.days[b],E.days[a]];[E.thread[a],E.thread[b]]=[E.thread[b],E.thread[a]];
+ const na=E.notes[a],nb=E.notes[b];if(nb)E.notes[a]=nb;else delete E.notes[a];if(na)E.notes[b]=na;else delete E.notes[b];
+ [E.dayCh[a],E.dayCh[b]]=[E.dayCh[b],E.dayCh[a]];touch();sel=b;draw()};
+$('ed').addEventListener('click',e=>{const m=e.target.closest('[data-mv]');if(m)swap(sel,sel+ +m.dataset.mv)});
+$('rows').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t){sel=+t.dataset.n;draw()}});
+$('rows').addEventListener('input',e=>{const id=e.target.dataset.ch;if(!id)return;E.challenges[chIdx(id)].name=e.target.value;touch();drawEd()});
+// drag & drop: on a tile → swap; on an empty spot of a lane → move to that challenge
+let dn=0;
+$('rows').addEventListener('dragstart',e=>{const t=e.target.closest('.tile');if(!t)return;dn=+t.dataset.n;t.classList.add('drag');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dn)});
+$('rows').addEventListener('dragend',()=>{document.querySelectorAll('.drag,.drop,.over').forEach(x=>x.classList.remove('drag','drop','over'))});
+$('rows').addEventListener('dragover',e=>{const l=e.target.closest('.lane');if(!l)return;e.preventDefault();
+ document.querySelectorAll('.drop,.over').forEach(x=>x.classList.remove('drop','over'));const t=e.target.closest('.tile');(t||l).classList.add(t?'drop':'over')});
+$('rows').addEventListener('drop',e=>{e.preventDefault();const t=e.target.closest('.tile'),l=e.target.closest('.lane');if(!dn)return;
+ if(t&&+t.dataset.n!==dn)swap(dn,+t.dataset.n);else if(!t&&l){E.dayCh[dn]=l.dataset.lane;sel=dn;touch();draw()}dn=0});
+// save / export
+const pack=()=>{const ch=E.challenges.map(c=>{const ds=[];for(let n=1;n<=31;n++)if(E.dayCh[n]===c.id)ds.push(n);return {id:c.id,name:c.name,from:ds[0]||0,to:ds[ds.length-1]||0}}).filter(c=>c.from);
+ return {challenges:ch,days:E.days,thread:E.thread,materials:base.materials,notes:E.notes}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(E));localStorage.setItem('box31_override',JSON.stringify(pack()))}catch(e){}dirty=false;$('saved').classList.add('on')};
+$('bsave').onclick=save;
+$('bapp').onclick=()=>{save();location.href='index.html'+location.search};
+$('bdl').onclick=()=>{save();const p=pack();
+ const txt='// YUO.creatorBOX 31 — days, edited in the window map ('+new Date().toLocaleString('ru')+')\nwindow.BOX31 = '+JSON.stringify({challenges:p.challenges,days:p.days},null,1)+';\nwindow.BOX31.materials = '+JSON.stringify(p.materials,null,1)+';\nwindow.BOX31.thread = '+JSON.stringify(p.thread,null,1)+';\nwindow.BOX31.notes = '+JSON.stringify(p.notes,null,1)+';\n';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/javascript'}));a.download='days.js';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('breset').onclick=()=>{if(!confirmReset())return;E=fresh();localStorage.removeItem(KEY);localStorage.removeItem('box31_override');sel=1;draw();$('saved').classList.remove('on')};
+let armed=0;const confirmReset=()=>{const b=$('breset');if(Date.now()-armed<3000){b.textContent='ВЕРНУТЬ ИСХОДНОЕ';return true}armed=Date.now();b.textContent='ЕЩЁ РАЗ — ТОЧНО?';setTimeout(()=>b.textContent='ВЕРНУТЬ ИСХОДНОЕ',3000);return false};
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='s'){e.preventDefault();save()}});
+addEventListener('beforeunload',()=>{if(dirty)save()});
+draw();
+})();
+</script>
+</body></html>
