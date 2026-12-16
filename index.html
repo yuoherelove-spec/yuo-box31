@@ -392,8 +392,12 @@ html,body{margin:0;height:100%;background:#EEEDE9;overflow:hidden;-webkit-tap-hi
  <button class="bx sm" type="button" aria-label="YUO box"><span class="in">box</span><span class="y">YUO</span><i class="dot green" id="bdot"></i></button>
 </div></div>
 <div id="toast"></div>
-<a id="tomap" href="map.html" style="position:fixed;left:18px;bottom:22px;z-index:3;font:400 9px 'JetBrains Mono',monospace;letter-spacing:.2em;color:#1d1d1f;text-decoration:none;padding:9px 12px;border-radius:11px;background:var(--gls);border:1px solid #fff;box-shadow:var(--sh)">КАРТА ОКОН</a>
-<div id="hello" class="off"><div class="card"><div class="k">YUO.CREATORBOX · 31</div><h2>Твоя студия</h2><p>31 окно — 31 день. Каждое окно открывает задание в твоей студии. Как тебя зовут?</p><input id="hname" maxlength="40" autocomplete="off" placeholder="Имя"><button class="bx sm" id="hgo" type="button" aria-label="Start"><span class="in">box</span><span class="y">GO</span></button></div></div>
+<a id="tomap" href="map.html" hidden style="position:fixed;left:18px;bottom:22px;z-index:3;font:400 9px 'JetBrains Mono',monospace;letter-spacing:.2em;color:#1d1d1f;text-decoration:none;padding:9px 12px;border-radius:11px;background:var(--gls);border:1px solid #fff;box-shadow:var(--sh)">КАРТА ОКОН</a>
+<div id="hello" class="off"><div class="card"><div class="k">YUO.CREATORBOX · 31</div><h2>Твоя студия</h2><p>31 окно — 31 день. Каждое окно открывает задание в твоей студии. Войди, чтобы твой путь сохранялся на любом устройстве.</p>
+<div id="gbtn" style="min-height:44px;margin:4px 0 6px"></div><div id="gerr" style="font:400 11px/1.4 'IBM Plex Sans',sans-serif;color:#E0452F;min-height:0"></div>
+<div id="hguest"><p style="margin:12px 0 8px;font-size:11px">или без входа — путь сохранится только на этом устройстве:</p><input id="hname" maxlength="40" autocomplete="off" placeholder="Имя"><button class="bx sm" id="hgo" type="button" aria-label="Start"><span class="in">box</span><span class="y">GO</span></button></div></div></div>
+<button id="acct" type="button" hidden style="all:unset;position:fixed;right:18px;top:16px;z-index:3;cursor:pointer;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;border-radius:14px;background:var(--gls);border:1px solid #fff;box-shadow:var(--sh);font:400 8px 'JetBrains Mono',monospace;letter-spacing:.18em;color:#1d1d1f"><img id="acimg" alt="" style="width:22px;height:22px;border-radius:50%;object-fit:cover;background:#ddd"><span id="acname"></span></button>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="days.js"></script>
 <script>try{const o=JSON.parse(localStorage.getItem("box31_override")||"null");if(o&&o.days&&o.v===window.BOX31.v){Object.assign(window.BOX31,o)}}catch(e){}</script>
 <script>
@@ -403,7 +407,7 @@ const fit=$('fit'),D=window.BOX31;
 const K='box31_state';
 let S={me:'',done:{},ticks:{},shots:{},data:{},read:{}};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){/* storage full: drop oldest photos */
+const save=()=>{push();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){/* storage full: drop oldest photos */
   const ks=Object.keys(S.shots);if(ks.length){S.shots[ks[0]].shift();if(!S.shots[ks[0]].length)delete S.shots[ks[0]];save()}}};
 const size=()=>{const nw=innerWidth<700,s=nw?Math.min(innerWidth/740,innerHeight/1300):Math.min(innerWidth/1080,innerHeight/1440);fit.style.transform='scale('+s+')';
  const narrow=innerWidth<520,wide=innerWidth>=900&&innerWidth>innerHeight*1.15;document.body.classList.toggle('narrow',narrow);document.body.classList.toggle('wide',wide);
@@ -412,7 +416,7 @@ const size=()=>{const nw=innerWidth<700,s=nw?Math.min(innerWidth/740,innerHeight
 addEventListener('resize',size);size();
 const pad=n=>String(n).padStart(2,'0');
 if(!S.data)S.data={};if(!S.read)S.read={};
-const ALL=/[?&](all|mentor)\b/.test(location.search);if(ALL){const a=$('tomap');a.hidden=false;a.href='map.html'+location.search}
+const ALL=/[?&](all|mentor)\b/.test(location.search);if(ALL||!/netlify\.app$|yuoflow\.com$|yuolab\.com$/.test(location.hostname)){const a=$('tomap');a.hidden=false;a.href='map.html'+location.search}
 const dk=t=>new Date(t).toDateString();
 const open_=n=>ALL||n===1||!!S.done[n]||(!!S.done[n-1]&&dk(S.done[n-1])!==dk(Date.now()));
 const TH=D.thread||{},MAT=D.materials||[];
@@ -479,7 +483,7 @@ $('scene').addEventListener('click',e=>{if(e.target.closest('.add'))return;$('sc
 $('sadd').onclick=()=>$('sfile').click();
 $('sfile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const im=new Image(),u=URL.createObjectURL(f);
  im.onload=()=>{const m=360,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;
-  c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);(S.shots[cur]=S.shots[cur]||[]).push(c.toDataURL('image/jpeg',.72));
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);const du=c.toDataURL('image/jpeg',.72);(S.shots[cur]=S.shots[cur]||[]).push(du);if(TOK)api('/box31/shots',{method:'POST',body:JSON.stringify({day:cur,data:du})}).catch(()=>{});
   if(S.shots[cur].length>6)S.shots[cur].shift();save();paint()};im.src=u};
 $('sbox').onclick=()=>{if(!ready(cur)&&!S.done[cur]){const f=$('ssteps').querySelector('li:not(.on)');f&&f.animate([{transform:'translateX(0)'},{transform:'translateX(5px)'},{transform:'translateX(-4px)'},{transform:'translateX(0)'}],{duration:320});return}
  S.done[cur]=Date.now();save();paint();mark();setTimeout(()=>show(null),900)};
@@ -514,8 +518,32 @@ tiles.forEach(t=>{
  t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const r=t.getBoundingClientRect();press({clientX:r.left+r.width/2,clientY:r.top+r.height/2});setTimeout(()=>up(true),120)}});
 });
 mark();
+
+// ---------- account: Google sign-in on the YUO server ----------
+const API='https://yuolab-api.onrender.com/api',GCID='694855879584-1aqif7updcdiq6ev0ak2v28jk8lfqkal.apps.googleusercontent.com';
+let TOK=localStorage.getItem('box31_tok')||'',ME=null,pt=0;
+const api=async(p,o={})=>{const r=await fetch(API+p,{...o,headers:{'Content-Type':'application/json',...(TOK?{Authorization:'Bearer '+TOK}:{}),...(o.headers||{})}});
+ if(r.status===401){TOK='';localStorage.removeItem('box31_tok');ME=null;acct();throw new Error('401')}if(!r.ok)throw new Error(r.status);return r.json()};
+const slim=()=>({me:S.me,done:S.done,ticks:S.ticks,data:S.data,read:S.read});
+function push(){try{if(!TOK)return}catch(e){return}clearTimeout(pt);pt=setTimeout(()=>api('/box31/state',{method:'PUT',body:JSON.stringify({state:slim()})}).catch(()=>{}),700)}
+const acct=()=>{const b=$('acct');if(!ME){b.hidden=true;return}b.hidden=false;$('acimg').src=ME.picture||'';$('acname').textContent=(S.me||ME.name||'').toUpperCase()+' · ВЫЙТИ'};
+const pull=async()=>{const r=await api('/box31/me');ME=r.user;const st=r.state||{};
+ if(st.done||st.data||st.me){Object.assign(S,{me:st.me||S.me,done:st.done||{},ticks:st.ticks||{},data:st.data||{},read:st.read||{}})}
+ else{if(!S.me)S.me=(ME.name||'').split(' ')[0];await api('/box31/state',{method:'PUT',body:JSON.stringify({state:slim()})})}
+ try{const sh=await api('/box31/shots');const m={};for(const x of sh.shots||[])(m[x.day]=m[x.day]||[]).push(x.data);
+  for(const d in S.shots||{})if(!m[d])for(const u of S.shots[d]){api('/box31/shots',{method:'POST',body:JSON.stringify({day:+d,data:u})}).catch(()=>{});(m[d]=m[d]||[]).push(u)}
+  S.shots=m}catch(e){}
+ try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}mark();acct();$('hello').classList.add('off')};
+const onCred=async c=>{$('gerr').textContent='';try{const r=await fetch(API+'/auth/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_token:c.credential})});
+ if(!r.ok)throw new Error(r.status);const j=await r.json();TOK=j.session_token;localStorage.setItem('box31_tok',TOK);await pull()}
+ catch(e){$('gerr').textContent='Не получилось войти. Попробуй ещё раз.'}};
+const gsi=(n=0)=>{if(window.google&&google.accounts&&google.accounts.id){try{google.accounts.id.initialize({client_id:GCID,callback:onCred,auto_select:true});
+ google.accounts.id.renderButton($('gbtn'),{theme:'outline',size:'large',shape:'pill',text:'continue_with',locale:'ru',width:260})}catch(e){}}
+ else if(n<40)setTimeout(()=>gsi(n+1),250)};
+$('acct').onclick=async()=>{try{await api('/auth/logout',{method:'POST'})}catch(e){}TOK='';localStorage.removeItem('box31_tok');ME=null;
+ try{google.accounts.id.disableAutoSelect()}catch(e){}acct();$('hello').classList.remove('off');gsi()};
 // ---------- first visit: your studio ----------
-if(!S.me){$('hello').classList.remove('off');setTimeout(()=>$('hname').focus(),300)}
+gsi();if(TOK){pull().catch(()=>{if(!S.me)$('hello').classList.remove('off')})}else if(!S.me){$('hello').classList.remove('off')}
 const go=()=>{const v=$('hname').value.trim();if(!v){$('hname').focus();return}S.me=v;save();$('hello').classList.add('off')};
 $('hgo').onclick=go;$('hname').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
 })();
