@@ -126,6 +126,12 @@ html,body{margin:0;height:100%;background:#EEEDE9;overflow:hidden;-webkit-tap-hi
 /* first visit */
 #hello{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(238,237,233,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:9}
 #hello.off{display:none}
+#pay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(238,237,233,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:10}#pay.off{display:none}
+#pay .card{position:relative;width:min(340px,88vw);padding:22px;border-radius:22px;background:var(--gls);border:1px solid #fff;box-shadow:var(--sh);font-family:'JetBrains Mono',monospace}
+#pay .k{font-size:8px;letter-spacing:.3em;color:#6d6e74}#pay h2{font:400 17px/1.4 'JetBrains Mono',monospace;letter-spacing:.06em;margin:10px 0 6px}#pay p{font:400 12px/1.55 'IBM Plex Sans',sans-serif;color:#3f4046;margin:0 0 10px}
+#pay ul{margin:0 0 14px;padding-left:16px;font:400 11.5px/1.6 'IBM Plex Sans',sans-serif;color:#3f4046}#pay .pr{font:400 26px 'JetBrains Mono',monospace;margin:4px 0 12px}#pay .pr small{font-size:10px;letter-spacing:.18em;color:#6d6e74}
+#pay .go{all:unset;cursor:pointer;display:block;text-align:center;padding:12px;border-radius:14px;background:#1D1D1F;color:#EEEDE9;font:400 11px 'JetBrains Mono',monospace;letter-spacing:.2em}#pay .go[disabled]{opacity:.5}
+#pay .x{all:unset;cursor:pointer;position:absolute;right:14px;top:12px;font-size:16px;color:#6d6e74}#pay .msg{font:400 11px/1.4 'IBM Plex Sans',sans-serif;color:#E0452F;margin-top:10px;min-height:0}
 #hello .card{width:min(320px,88vw);padding:22px 22px 20px;border-radius:22px;background:var(--gls);border:1px solid #fff;box-shadow:var(--sh);font-family:'JetBrains Mono',monospace}
 #hello .k{font-size:8px;letter-spacing:.3em;color:#6d6e74}
 #hello h2{font:400 17px/1.4 'JetBrains Mono',monospace;letter-spacing:.06em;margin:10px 0 6px}
@@ -409,6 +415,7 @@ html,body{margin:0;height:100%;background:#EEEDE9;overflow:hidden;-webkit-tap-hi
 <div id="hello" class="off"><div class="card"><div class="k">YUO.CREATORBOX · 31</div><h2 data-i="h">Твоя студия</h2><p data-i="p">31 окно — 31 день. Каждое окно открывает задание в твоей студии. Войди, чтобы твой путь сохранялся на любом устройстве.</p>
 <div id="gbtn" style="min-height:44px;margin:4px 0 6px"></div><div id="gerr" style="font:400 11px/1.4 'IBM Plex Sans',sans-serif;color:#E0452F;min-height:0"></div>
 <div id="hguest"><p style="margin:12px 0 8px;font-size:11px" data-i="g">или без входа — путь сохранится только на этом устройстве:</p><input id="hname" maxlength="40" autocomplete="off" placeholder="Имя" data-ip="name"><button class="bx sm" id="hgo" type="button" aria-label="Start"><span class="in">box</span><span class="y">GO</span></button></div></div></div>
+<div id="pay" class="off" role="dialog" aria-label="Open the box"><div class="card"><button class="x" id="payx" type="button" aria-label="close">×</button><div class="k">YUO.CREATORBOX · 31</div><h2 data-i="ph">Открой коробку</h2><p data-i="pp">31 день живого творчества — твой собственный путь.</p><ul><li data-i="p1">твой дом-макет и герои — своими руками</li><li data-i="p2">YUO ведёт каждый день в твоём стиле</li><li data-i="p3">свой фильм и премьера: театр теней с маской</li><li data-i="p4">одна оплата — коробка остаётся твоей</li></ul><div class="pr">€<span id="payp">49</span> <small data-i="pn">ОДИН РАЗ</small></div><button class="go" id="paygo" type="button" data-i="pg">ОТКРЫТЬ КОРОБКУ</button><div class="msg" id="paym"></div></div></div>
 <button id="acct" type="button" hidden style="all:unset;position:fixed;right:18px;top:16px;z-index:3;cursor:pointer;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;border-radius:14px;background:var(--gls);border:1px solid #fff;box-shadow:var(--sh);font:400 8px 'JetBrains Mono',monospace;letter-spacing:.18em;color:#1d1d1f"><img id="acimg" alt="" style="width:22px;height:22px;border-radius:50%;object-fit:cover;background:#ddd"><span id="acname"></span></button>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>window.LANG=(()=>{const q=(location.search.match(/[?&]lang=(en|ru)/)||[])[1];if(q){try{localStorage.setItem('box31_lang',q)}catch(e){}return q}
@@ -435,7 +442,10 @@ const pad=n=>String(n).padStart(2,'0');
 if(!S.data)S.data={};if(!S.read)S.read={};
 const ALL=/[?&](all|mentor)\b/.test(location.search);if(ALL||!/netlify\.app$|yuoflow\.com$|yuolab\.com$/.test(location.hostname)){const a=$('tomap');a.hidden=false;a.href='map.html'+location.search}
 const dk=t=>new Date(t).toDateString();
-const open_=n=>ALL||n===1||!!S.done[n]||(!!S.done[n-1]&&dk(S.done[n-1])!==dk(Date.now()));
+const PROD=/netlify\.app$|yuoflow\.com$|yuolab\.com$/.test(location.hostname);
+let PAID=(()=>{try{return localStorage.getItem('box31_paid')==='1'}catch(e){return false}})(),GATE=false,PRICE=49;
+const locked=()=>!ALL&&GATE&&!PAID;
+const open_=n=>ALL||(!locked()&&(n===1||!!S.done[n]||(!!S.done[n-1]&&dk(S.done[n-1])!==dk(Date.now()))));
 const TH=D.thread||{},MAT=D.materials||[];
 const suggest=()=>{const g=((S.data.genre||'')+' '+(S.data.mood||'')+' '+(S.data.place||'')).toLowerCase();
  const r=[[/сказ|фэнт|волш|остров|облак|fairy|fantas|magic|island|cloud/,'wire_cloth'],[/детект|нуар|трилл|тревож|ноч|myster|detect|noir|thrill|night|uneasy/,'card_black'],[/комед|празд|весел|ярк|comed|festiv|fun|bright/,'paper'],[/фантаст|косм|sci|будущ|робот|город|space|future|robot|city/,'card_stone'],[/драм|деревн|лес|дом|горы|пещер|drama|village|forest|house|mountain|cave/,'wire_mache']];
@@ -528,7 +538,7 @@ tiles.forEach(t=>{
   t.style.setProperty('--x',x*100+'%');t.style.setProperty('--y',y*100+'%');
   t.style.setProperty('--rx',((.5-y)*14).toFixed(1)+'deg');t.style.setProperty('--ry',((x-.5)*14).toFixed(1)+'deg');
   t.classList.add('dn');down=true;if(navigator.vibrate)navigator.vibrate(6)};
- const up=go=>{if(!down)return;down=false;t.classList.remove('dn');if(!go)return;if(!open_(n)){t.classList.remove('wob');void t.offsetWidth;t.classList.add('wob');toast(S.done[n-1]?TR('ОКНО '+pad(n)+' ОТКРОЕТСЯ ЗАВТРА','WINDOW '+pad(n)+' OPENS TOMORROW'):TR('СНАЧАЛА ОКНО ','FIRST WINDOW ')+pad(now()));return}setTimeout(()=>openDay(n),170)};
+ const up=go=>{if(!down)return;down=false;t.classList.remove('dn');if(!go)return;if(locked()){setTimeout(payShow,120);return}if(!open_(n)){t.classList.remove('wob');void t.offsetWidth;t.classList.add('wob');toast(S.done[n-1]?TR('ОКНО '+pad(n)+' ОТКРОЕТСЯ ЗАВТРА','WINDOW '+pad(n)+' OPENS TOMORROW'):TR('СНАЧАЛА ОКНО ','FIRST WINDOW ')+pad(now()));return}setTimeout(()=>openDay(n),170)};
  t.addEventListener('pointerdown',e=>{t.setPointerCapture&&t.setPointerCapture(e.pointerId);press(e)});
  t.addEventListener('pointerup',e=>{const r=t.getBoundingClientRect();up(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)});
  t.addEventListener('pointercancel',()=>up(false));
@@ -544,7 +554,8 @@ const api=async(p,o={})=>{const r=await fetch(API+p,{...o,headers:{'Content-Type
 const slim=()=>({me:S.me,done:S.done,ticks:S.ticks,data:S.data,read:S.read});
 function push(){try{if(!TOK)return}catch(e){return}clearTimeout(pt);pt=setTimeout(()=>api('/box31/state',{method:'PUT',body:JSON.stringify({state:slim()})}).catch(()=>{}),700)}
 const acct=()=>{const b=$('acct');if(!ME){b.hidden=true;return}b.hidden=false;$('acimg').src=ME.picture||'';$('acname').textContent=(S.me||ME.name||'').toUpperCase()+TR(' · ВЫЙТИ',' · SIGN OUT')};
-const pull=async()=>{const r=await api('/box31/me');ME=r.user;const st=r.state||{};
+const setPaid=v=>{PAID=!!v;try{localStorage.setItem('box31_paid',PAID?'1':'0')}catch(e){}};
+const pull=async()=>{const r=await api('/box31/me');ME=r.user;const st=r.state||{};setPaid(r.paid);if(typeof r.payments_on==='boolean')GATE=PROD&&r.payments_on;if(r.price)PRICE=r.price;
  if(st.done||st.data||st.me){Object.assign(S,{me:st.me||S.me,done:st.done||{},ticks:st.ticks||{},data:st.data||{},read:st.read||{}})}
  else{if(!S.me)S.me=(ME.name||'').split(' ')[0];await api('/box31/state',{method:'PUT',body:JSON.stringify({state:slim()})})}
  try{const sh=await api('/box31/shots');const m={};for(const x of sh.shots||[])(m[x.day]=m[x.day]||[]).push(x.data);
@@ -552,7 +563,7 @@ const pull=async()=>{const r=await api('/box31/me');ME=r.user;const st=r.state||
   S.shots=m}catch(e){}
  try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}mark();acct();$('hello').classList.add('off')};
 const onCred=async c=>{$('gerr').textContent='';try{const r=await fetch(API+'/auth/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_token:c.credential})});
- if(!r.ok)throw new Error(r.status);const j=await r.json();TOK=j.session_token;localStorage.setItem('box31_tok',TOK);await pull()}
+ if(!r.ok)throw new Error(r.status);const j=await r.json();TOK=j.session_token;localStorage.setItem('box31_tok',TOK);await pull();if(wantPay&&locked()){wantPay=false;payShow()}}
  catch(e){$('gerr').textContent=TR('Не получилось войти. Попробуй ещё раз.','Could not sign in. Please try again.')}};
 const gsi=(n=0)=>{if(window.google&&google.accounts&&google.accounts.id){try{google.accounts.id.initialize({client_id:GCID,callback:onCred,auto_select:true});
  google.accounts.id.renderButton($('gbtn'),{theme:'outline',size:'large',shape:'pill',text:'continue_with',locale:LANG,width:260})}catch(e){}}
@@ -560,7 +571,18 @@ const gsi=(n=0)=>{if(window.google&&google.accounts&&google.accounts.id){try{goo
 $('acct').onclick=async()=>{try{await api('/auth/logout',{method:'POST'})}catch(e){}TOK='';localStorage.removeItem('box31_tok');ME=null;
  try{google.accounts.id.disableAutoSelect()}catch(e){}acct();$('hello').classList.remove('off');gsi()};
 
-if(LANG==='en'){const E={env:'LETTER FROM YUO',from:'FROM YUO',read:'GOT IT',h:'Your studio',p:'31 windows — 31 days. Each window opens a task in your studio. Sign in so your path is saved on every device.',g:'or without signing in — your path stays on this device only:',map:'WINDOW MAP'};
+// ---------- open the box: one payment ----------
+let wantPay=false;
+function payShow(){$('payp').textContent=PRICE;$('paym').textContent='';$('paygo').disabled=false;$('pay').classList.remove('off')}
+$('payx').onclick=()=>$('pay').classList.add('off');
+$('paygo').onclick=async()=>{const b=$('paygo');if(!TOK){wantPay=true;$('pay').classList.add('off');$('hello').classList.remove('off');$('gerr').textContent=TR('Войди через Google — коробка откроется на твоём аккаунте, на любом устройстве.','Sign in with Google — the box opens on your account, on every device.');gsi();return}
+ b.disabled=true;try{const r=await api('/box31/checkout',{method:'POST',body:'{}'});if(r.paid){setPaid(1);$('pay').classList.add('off');mark();return}if(r.url)location.href=r.url}
+ catch(e){b.disabled=false;$('paym').textContent=String(e.message)==='503'?TR('Оплата включается совсем скоро — напиши автору, и коробка откроется сегодня.','Payments switch on very soon — write to the author and the box opens today.'):TR('Не получилось открыть оплату. Попробуй ещё раз.','Could not open the payment. Please try again.')}};
+(async()=>{try{const o=await (await fetch(API+'/box31/offer')).json();GATE=PROD&&!!o.payments_on;PRICE=o.price||PRICE;mark()}catch(e){}
+ if(/[?&]paid=1/.test(location.search)){history.replaceState(null,'',location.pathname+location.search.replace(/[?&]paid=1/,'').replace(/^&/,'?'));
+  for(let i=0;i<8&&!PAID&&TOK;i++){try{await pull()}catch(e){}if(!PAID)await new Promise(r=>setTimeout(r,1500))}
+  toast(PAID?TR('КОРОБКА ОТКРЫТА · ОКНО 01 ЖДЁТ','THE BOX IS OPEN · WINDOW 01 IS WAITING'):TR('ОПЛАТА ПРОВЕРЯЕТСЯ · ОБНОВИ ЧЕРЕЗ МИНУТУ','CHECKING THE PAYMENT · REFRESH IN A MINUTE'))}})();
+if(LANG==='en'){const E={env:'LETTER FROM YUO',from:'FROM YUO',read:'GOT IT',h:'Your studio',p:'31 windows — 31 days. Each window opens a task in your studio. Sign in so your path is saved on every device.',g:'or without signing in — your path stays on this device only:',map:'WINDOW MAP',ph:'Open the box',pp:'31 days of living creativity — your own path.',p1:'your house model and heroes — by your own hands',p2:'YUO guides every day in your style',p3:'your own film and a premiere: shadow theatre with a mask',p4:'one payment — the box stays yours',pn:'ONCE',pg:'OPEN THE BOX'};
  document.querySelectorAll('[data-i]').forEach(e=>{if(E[e.dataset.i])e.textContent=E[e.dataset.i]});const n=document.querySelector('[data-ip="name"]');if(n)n.placeholder='Name';}
 // ---------- first visit: your studio ----------
 gsi();if(TOK){pull().catch(()=>{if(!S.me)$('hello').classList.remove('off')})}else if(!S.me){$('hello').classList.remove('off')}
