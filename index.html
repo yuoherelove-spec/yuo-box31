@@ -211,6 +211,26 @@ html,body{margin:0;height:100%;background:#EEEDE9;overflow:hidden;-webkit-tap-hi
 .wide .ls .scene .art{width:120px;height:120px}.wide .ls .scene .art svg{width:120px;height:120px}
 .wide .ls .scene .task{font-size:12px;bottom:16px}
 .wide .ls .yuo{font-size:12.5px}
+
+/* letter from YUO — a card with instructions */
+.ls .env{all:unset;display:flex;align-items:center;gap:10px;margin:0 2px 12px;padding:10px 12px;border-radius:12px;background:var(--gls);border:1px solid #fff;box-shadow:var(--sh);cursor:pointer;font:400 8px 'JetBrains Mono',monospace;letter-spacing:.22em;color:#1d1d1f;box-sizing:border-box;width:calc(100% - 4px)}
+.ls .env i{width:26px;height:18px;flex:none;border-radius:3px;background:#E0452F;position:relative;overflow:hidden}
+.ls .env i:after{content:"";position:absolute;left:0;right:0;top:-9px;height:18px;border:1.5px solid #fff;transform:rotate(45deg) scale(.75);transform-origin:center}
+.ls .env span{flex:1}.ls .env b{font-weight:400;color:#E0452F}
+.ls .env.new{animation:envp 1.8s ease-in-out infinite}
+@keyframes envp{50%{box-shadow:0 0 0 3px rgba(224,69,47,.25),var(--sh)}}
+.letter{position:absolute;inset:0;z-index:6;display:flex;align-items:flex-end;justify-content:center;background:rgba(238,237,233,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:inherit;opacity:0;pointer-events:none;transition:opacity .3s}
+.letter.on{opacity:1;pointer-events:auto}
+.letter .lc{width:calc(100% - 28px);max-height:calc(100% - 70px);overflow:auto;margin-bottom:14px;padding:16px 16px 14px;background:#FBFAF6;border-top:4px solid #E0452F;box-shadow:0 2px 0 rgba(205,209,217,.8),0 24px 40px -18px rgba(40,44,60,.45);transform:translateY(30px) rotate(-.6deg);transition:transform .45s cubic-bezier(.2,1.3,.4,1);scrollbar-width:none}
+.letter.on .lc{transform:none}
+.letter .lk{font:400 7px 'JetBrains Mono',monospace;letter-spacing:.26em;color:#E0452F}
+.letter h4{margin:8px 0 8px;font:400 15px/1.3 'JetBrains Mono',monospace;letter-spacing:.04em}
+.letter p{margin:0 0 8px;font:400 11.5px/1.55 'IBM Plex Sans',sans-serif;color:#2f3036}
+.letter ol{margin:4px 0 10px;padding:0;list-style:none;counter-reset:l}
+.letter li{counter-increment:l;display:flex;gap:9px;margin:0 0 7px;font:400 11.5px/1.5 'IBM Plex Sans',sans-serif;color:#2f3036}
+.letter li:before{content:counter(l,decimal-leading-zero);flex:none;font:400 8px/2 'JetBrains Mono',monospace;color:#8d8f96}
+.letter .lx{all:unset;cursor:pointer;display:block;margin:6px 0 0 auto;font:400 8px 'JetBrains Mono',monospace;letter-spacing:.22em;padding:8px 11px;border-radius:10px;background:#1d1d1f;color:#fff}
+.wide .letter .lc{width:420px;margin-bottom:30px}
 /* window opened */
 #sheet{position:fixed;left:50%;bottom:0;width:min(560px,100%);transform:translate(-50%,105%);
  transition:transform .55s cubic-bezier(.2,1.25,.4,1);background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(246,247,250,.86));
@@ -358,7 +378,8 @@ html,body{margin:0;height:100%;background:#EEEDE9;overflow:hidden;-webkit-tap-hi
   <button class="add" id="sadd" type="button">+ BOX</button><span class="mail" id="smail" hidden>✉ YUO</span>
   <span class="task" id="stask"></span>
  </div>
- <div class="sbody"><div class="yuo" id="syuo"><b>ОТ YUO</b><span></span></div><div class="ask" id="sask"></div><ul class="steps" id="ssteps"></ul><div class="tip"><b>TIP</b><span id="stip"></span></div></div>
+ <div class="sbody"><button class="env" id="senv" type="button" hidden><i></i><span>ПИСЬМО ОТ YUO</span><b>ОТКРЫТЬ</b></button><div class="yuo" id="syuo"><b>ОТ YUO</b><span></span></div><div class="ask" id="sask"></div><ul class="steps" id="ssteps"></ul><div class="tip"><b>TIP</b><span id="stip"></span></div></div>
+ <div class="letter" id="slet" role="dialog" aria-modal="true"><div class="lc"><div class="lk" id="slk"></div><h4 id="slh"></h4><div id="slb"></div><button class="lx" id="slx" type="button">ПРОЧИТАНО</button></div></div>
  <span class="msg">READY · INTO THE BOX</span><span class="hint">DONE → BOX</span>
  <button class="bx sm" id="sbox" type="button" aria-label="Done — into the box"><span class="in">box</span><span class="y">YUO</span><i class="dot red"></i></button>
  <input type="file" id="sfile" accept="image/*" hidden>
@@ -380,7 +401,7 @@ html,body{margin:0;height:100%;background:#EEEDE9;overflow:hidden;-webkit-tap-hi
 const $=id=>document.getElementById(id);
 const fit=$('fit'),D=window.BOX31;
 const K='box31_state';
-let S={me:'',done:{},ticks:{},shots:{},data:{}};
+let S={me:'',done:{},ticks:{},shots:{},data:{},read:{}};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){/* storage full: drop oldest photos */
   const ks=Object.keys(S.shots);if(ks.length){S.shots[ks[0]].shift();if(!S.shots[ks[0]].length)delete S.shots[ks[0]];save()}}};
@@ -390,7 +411,7 @@ const size=()=>{const nw=innerWidth<700,s=nw?Math.min(innerWidth/740,innerHeight
  document.querySelectorAll('.screen .ph').forEach(e=>e.style.transform='scale('+p+')')};
 addEventListener('resize',size);size();
 const pad=n=>String(n).padStart(2,'0');
-if(!S.data)S.data={};
+if(!S.data)S.data={};if(!S.read)S.read={};
 const ALL=/[?&](all|mentor)\b/.test(location.search);if(ALL){const a=$('tomap');a.hidden=false;a.href='map.html'+location.search}
 const dk=t=>new Date(t).toDateString();
 const open_=n=>ALL||n===1||!!S.done[n]||(!!S.done[n-1]&&dk(S.done[n-1])!==dk(Date.now()));
@@ -399,9 +420,9 @@ const suggest=()=>{const g=((S.data.genre||'')+' '+(S.data.mood||'')+' '+(S.data
  const r=[[/сказ|фэнт|волш|остров|облак/,'wire_cloth'],[/детект|нуар|трилл|тревож|ноч/,'card_black'],[/комед|празд|весел|ярк/,'paper'],[/фантаст|косм|sci|будущ|робот|город/,'card_stone'],[/драм|деревн|лес|дом|горы|пещер/,'wire_mache']];
  for(const [re,id] of r)if(re.test(g))return id;return 'card_chalk'};
 const matOf=()=>MAT.find(m=>m.id===S.data.mat)||MAT.find(m=>m.id===suggest())||MAT[0];
-const fill=t=>{const d=S.data,v={name:S.me||'автор',genre:d.genre||'Твой жанр',style:d.style||'твой стиль',place:d.place||'твой мир',mood:d.mood||'твоё настроение',
+const lf=x=>x.charAt(0).toLowerCase()+x.slice(1);const fill=t=>{const d=S.data,v={name:S.me||'автор',genre:d.genre||'Твой жанр',style:d.style||'твой стиль',place:d.place||'твой мир',mood:d.mood||'твоё настроение',
  hero1:d.hero1||'твой герой',hero2:d.hero2||'второй герой',trait1:d.trait1||'со своим характером',trait2:d.trait2||'со своим характером',
- logline:d.logline||'твоя история',phrase:d.phrase||'…',matName:matOf().name.toLowerCase(),matSuggest:(MAT.find(m=>m.id===suggest())||MAT[0]).name.toLowerCase()};
+ logline:d.logline||'твоя история',phrase:d.phrase||'…',matName:lf(matOf().name),matSuggest:lf((MAT.find(m=>m.id===suggest())||MAT[0]).name)};
  return String(t||'').replace(/\{(\w+)\}/g,(_,k)=>v[k]??'')};
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let tt;const toast=m=>{const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)};
@@ -423,6 +444,7 @@ const paint=()=>{const n=cur,d=D.days[n],c=chOf(n),t=S.ticks[n]||[];
  $('sshots').innerHTML=(S.shots[n]||[]).slice(-4).map(u=>'<img alt="" src="'+u+'">').join('');
  $('ssteps').innerHTML=d.steps.map((s,i)=>'<li class="'+(t.includes(i)?'on':'')+'" tabindex="0" role="checkbox" aria-checked="'+t.includes(i)+'" data-i="'+i+'"><i>'+pad(i+1)+'</i><span>'+s.replace(/</g,'&lt;')+'</span></li>').join('');
  $('stip').textContent=d.tip;
+ const env=$('senv');env.hidden=!d.mail;env.classList.toggle('new',!!d.mail&&!S.read[n]);env.querySelector('b').textContent=S.read[n]?'ПЕРЕЧИТАТЬ':'ОТКРЫТЬ';$('slet').classList.remove('on');
  const th=TH[n]||{};$('syuo').querySelector('span').textContent=fill(th.yuo);
  $('sask').innerHTML=(th.ask||[]).map(([k,l,ph])=>'<label>'+esc(l.toUpperCase())+(ph==='material'
    ?'<select data-k="'+k+'">'+MAT.map(m=>'<option value="'+m.id+'"'+(matOf().id===m.id?' selected':'')+'>'+esc(m.name)+(m.id===suggest()?' · YUO':'')+'</option>').join('')+'</select>'
@@ -442,6 +464,16 @@ const openDay=n=>{cur=n;meTag();$('scene').classList.remove('lit');paint();$('sp
 $('ssteps').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const i=+li.dataset.i,t=S.ticks[cur]=S.ticks[cur]||[];
  const k=t.indexOf(i);k<0?t.push(i):t.splice(k,1);save();paint();if(navigator.vibrate)navigator.vibrate(5)});
 $('ssteps').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.closest('li')&&e.target.closest('li').click()}});
+
+const openLetter=()=>{const n=cur,d=D.days[n],th=TH[n]||{};
+ const raw=fill(d.letter||((th.yuo||'')+'\n'+(d.steps||[]).map(x=>'— '+x).join('\n'))).split('\n').map(x=>x.trim()).filter(Boolean);
+ const head=raw.shift()||d.t;let h='',ol=[];const flush=()=>{if(ol.length){h+='<ol>'+ol.map(x=>'<li><span>'+esc(x)+'</span></li>').join('')+'</ol>';ol=[]}};
+ for(const l of raw){if(/^[—–-]\s*/.test(l))ol.push(l.replace(/^[—–-]\s*/,''));else{flush();h+='<p>'+esc(l)+'</p>'}}flush();
+ $('slk').textContent='ПИСЬМО ОТ YUO · ДЕНЬ '+pad(n);$('slh').textContent=head;$('slb').innerHTML=h;$('slet').classList.add('on');
+ S.read[n]=Date.now();save();const env=$('senv');env.classList.remove('new');env.querySelector('b').textContent='ПЕРЕЧИТАТЬ'};
+$('senv').onclick=openLetter;$('smail').style.cursor='pointer';$('smail').addEventListener('click',e=>{e.stopPropagation();openLetter()});
+$('slx').onclick=()=>$('slet').classList.remove('on');
+$('slet').addEventListener('click',e=>{if(e.target.id==='slet')$('slet').classList.remove('on')});
 $('sask').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;S.data[k]=e.target.value.trim();save();$('syuo').querySelector('span').textContent=fill((TH[cur]||{}).yuo);if(k==='mat')paint()});
 $('scene').addEventListener('click',e=>{if(e.target.closest('.add'))return;$('scene').classList.toggle('lit')});
 $('sadd').onclick=()=>$('sfile').click();
